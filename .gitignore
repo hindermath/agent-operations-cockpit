@@ -56,6 +56,10 @@
 # packages/
 # .vs/
 
+# NuGet-Restore-Artefakte der Maintenance-TUI / Maintenance TUI NuGet restore outputs
+/scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/obj/
+/scripts/lib/maintenance-tui/tests/HomeBaseline.MaintenanceTui.Tests/obj/
+
 # --- C# / .NET spezifisch ---
 # (bereits durch '/*' ignoriert)
 # *.nupkg
