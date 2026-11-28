@@ -67,13 +67,16 @@ comparison make this journey independently testable.
    nimmt es nicht in die Momentaufnahme auf. / *A fourth Git repository lies
    in an authorised root and is absent from the supplied list. Discovery
    reads none of its Git metadata and omits it from the snapshot.*
-4. Ein Arbeitsbaum ohne Änderungen sowie ein Arbeitsbaum mit ausschließlich
-   ignorierten neuen Dateien ergeben jeweils `Clean`. Eine vorgemerkte
-   Änderung, eine nicht vorgemerkte Änderung oder eine neue unignorierte
-   Datei ergibt in jeweils einem separaten Prüffall `Dirty`. /
-   *A working tree with no changes and a working tree with only new ignored
-   files each yield Clean. A staged change, an unstaged change or a new
-   unignored file each yields Dirty in a separate test case.*
+4. In fünf vorbereiteten Prüffällen liefern die erlaubten Metadaten einen
+   belastbaren Nachweis. Ein unveränderter Arbeitsbaum und ein Arbeitsbaum
+   mit ausschließlich ignorierten neuen Dateien ergeben jeweils `Clean`.
+   Eine vorgemerkte Änderung, eine nicht vorgemerkte Änderung oder eine neue
+   unignorierte Datei ergibt jeweils `Dirty`. Die Erkennung liest in keinem
+   der Fälle Arbeitsdateiinhalte. / *In five prepared cases, permitted
+   metadata provides reliable evidence. An unchanged worktree and a worktree
+   with only new ignored files each yield Clean. A staged change, an unstaged
+   change and a new unignored file each yield Dirty. Discovery reads no
+   working-file contents in any of these cases.*
 5. Eine gelistete Arbeitskopie und ihre zugehörigen Git-Metadaten liegen in
    zwei ausdrücklich zum Lesen freigegebenen Wurzeln. Discovery liefert
    die erwarteten Git-Fakten der Arbeitskopie. Die Beobachtung bleibt ihrer
@@ -258,14 +261,18 @@ this independently of a real workspace.
     *A console invocation emits a valid snapshot with a partial failure and
     returns exit code 0. The partial failure remains visible in the shared
     error list and observation states.*
-11. Ein Konsolenlauf ohne freigegebene Wurzel kann keinen gültigen
-    Snapshot ausgeben. Die Standardausgabe (`stdout`) bleibt leer.
+11. Wenn nach der Prüfung keine freigegebene Wurzel verbleibt, kann der
+    Konsolenlauf keinen gültigen Snapshot ausgeben. Das gilt auch, wenn
+    alle übergebenen Wurzeln wegen eines Kennungskonflikts abgewiesen werden.
+    Die Standardausgabe (`stdout`) bleibt leer.
     Die Standardfehlerausgabe (`stderr`) enthält im JSON- und im Textmodus
     ein JSON-Fehlerobjekt mit demselben stabilen Fehlercode und einer
     verständlichen Meldung. Der Exit-Code ist ungleich `0`. /
-    *A console invocation without an authorised root cannot emit a valid
-    snapshot. Standard output (stdout) stays empty. In both JSON and text
-    mode, standard error (stderr) carries a JSON error object with the
+    *If no authorised root remains after validation, the console cannot emit a
+    valid snapshot. This also applies when an identifier conflict causes all
+    supplied roots to be rejected. Standard output (stdout) stays empty. In
+    both JSON and text mode, standard error (stderr) carries a JSON error
+    object with the
     same stable error code and an understandable message. The exit code
     is non-zero.*
 12. Zwei verschiedene Wurzeln werden mit derselben Wurzel-Kennung
@@ -276,12 +283,23 @@ this independently of a real workspace.
     Discovery reads from neither root and reports a structured identifier
     conflict. A valid observation from a third, conflict-free and
     authorised root remains in the snapshot.*
+13. Die erlaubten Metadaten reichen bei einer Arbeitskopie nicht aus, um
+    `Clean` oder `Dirty` zu belegen. Der Snapshot meldet für die
+    Arbeitsbaumklasse `Unknown` und enthält einen strukturierten Fehler.
+    Belegte Angaben zu Branch und HEAD bleiben erhalten. Discovery liest
+    keine Arbeitsdateiinhalte. / *Permitted metadata for a working copy is
+    insufficient to establish Clean or Dirty. The snapshot reports Unknown
+    for its working-tree class and includes a structured error. Verified
+    branch and HEAD values are retained. Discovery reads no working-file
+    contents.*
 
 ### Grenzfälle / Edge cases
 
-- **Keine freigegebene Wurzel / No authorised root.** Die Erkennung endet mit
+- **Keine freigegebene Wurzel / No authorised root.** Bleibt nach der Prüfung
+  keine freigegebene Wurzel übrig, endet die Erkennung ohne Snapshot mit
   einer strukturierten Ablehnung. Das Home- oder Arbeitsverzeichnis dient
-  nicht als Ersatz. / *Discovery returns a structured denial. It does not
+  nicht als Ersatz. / *If no authorised root remains after validation,
+  discovery returns a structured denial without a snapshot. It does not
   fall back to the home or working directory.*
 - **Git-Fakt nicht ermittelbar / Git fact cannot be determined.** `Unknown`
   bezeichnet einen unbelegten Wert. `Unavailable` bezeichnet eine fehlende
@@ -363,6 +381,13 @@ this independently of a real workspace.
   **Antwort / Answer** Bei Repository-, Arbeitskopie-, Wurzel- und Host- oder Node-Kennungen wird Groß- und Kleinschreibung unterschieden. / Repository, working-copy, root and host or node identifiers are case-sensitive.
 - **Frage / Question** Darf die Reihenfolge der Beobachtungen von der Reihenfolge der Eingabelisten abhängen? / May observation order depend on the input list order?
   **Antwort / Answer** Dieselben Arbeitskopie- und Werkzeugbeobachtungen erscheinen auch bei umsortierten Eingabelisten in derselben Reihenfolge. / The same working-copy and tool observations appear in the same order even if the input lists are reordered.
+- **Frage / Question** Welchen Prozessausgang liefert RAW-01, wenn alle übergebenen Wurzeln abgewiesen werden? / What process outcome does RAW-01 report when every supplied root is rejected?
+  **Antwort / Answer** `stdout` bleibt leer, `stderr` enthält ein JSON-Fehlerobjekt und der Exit-Code ist ungleich `0`. / Stdout stays empty, stderr carries a JSON error object, and the exit code is non-zero.
+
+### Session 2026-11-29
+
+- **Frage / Question** Wie meldet RAW-01 die Arbeitsbaumklasse, wenn erlaubte Metadaten für einen Nachweis nicht ausreichen? / How does RAW-01 report the worktree class if permitted metadata is insufficient?
+  **Antwort / Answer** `Clean` oder `Dirty` setzt einen belastbaren Nachweis aus erlaubten Metadaten voraus. Sind sie unzureichend, gilt `Unknown` mit strukturiertem Fehler. Arbeitsdateiinhalte bleiben ausgeschlossen. / Clean or Dirty requires reliable evidence from permitted metadata. Insufficient evidence yields Unknown with a structured error. Working-file contents remain out of scope.
 
 ## Anforderungen / Requirements
 
@@ -489,14 +514,23 @@ this independently of a real workspace.
   search scope. The search MUST stay within that scope. Discovery MUST NOT
   start any tool as part of this check.*
 
-  Für einen ermittelbaren Arbeitsbaumzustand MUSS Discovery `Dirty`
-  ausgeben, sobald mindestens eine vorgemerkte oder nicht vorgemerkte
-  Änderung oder eine neue unignorierte Datei vorliegt. Sonst MUSS sie
-  `Clean` ausgeben. Die Änderungsarten werden nicht einzeln ausgegeben.
-  Bei fehlenden Belegen gilt FR-005. / *For an observable working-tree state,
-  discovery MUST report Dirty when there is a staged or unstaged change
-  or a new unignored file. Otherwise it MUST report Clean. The output
-  does not list individual change types. FR-005 governs missing evidence.*
+  Discovery MUSS `Dirty` melden, wenn erlaubte Metadaten mindestens eine
+  vorgemerkte oder nicht vorgemerkte Änderung oder eine neue unignorierte
+  Datei belastbar belegen. `Clean` setzt den belastbaren Nachweis voraus,
+  dass keine dieser Änderungen vorliegt. Reichen die erlaubten Metadaten
+  bei verfügbarer Git-Quelle dafür nicht aus, MUSS Discovery die
+  Arbeitsbaumklasse als `Unknown` melden und einen strukturierten Fehler
+  ausgeben. Belegte Branch- und HEAD-Angaben bleiben erhalten, sofern
+  FR-005 für den Fall keine andere Behandlung vorgibt. Discovery DARF
+  keine Arbeitsdateiinhalte lesen. Die Ausgabe nennt keine einzelnen
+  Änderungsarten. / *Discovery MUST report Dirty when permitted metadata
+  reliably establishes at least one staged change, unstaged change or new
+  unignored file. Clean requires reliable evidence that none of these
+  changes exists. If the Git source is available but permitted metadata is
+  insufficient, discovery MUST report the working-tree class as Unknown
+  and include a structured error. Verified branch and HEAD values remain
+  unless FR-005 prescribes different handling for the case. Discovery MUST
+  NOT read working-file contents. The output omits individual change types.*
 - **FR-003 · Nur lesend / Read-only.** Discovery und Snapshot-Erzeugung
   MÜSSEN Dateien, Git-Zustand und laufende Prozesse unverändert lassen.
   Beobachtete Werkzeuge dürfen durch die Erkennung keine Arbeitsaufträge
@@ -606,6 +640,10 @@ this independently of a real workspace.
   invocation MUST return exit code 0 when it emits a valid snapshot,
   including a snapshot with partial failures.*
 
+  Ein gültiger Snapshot setzt mindestens eine nach der Prüfung verbleibende
+  freigegebene Wurzel voraus. / *A valid snapshot requires at least one
+  authorised root remaining after validation.*
+
   Kann ein Konsolenlauf keinen gültigen Snapshot ausgeben, MUSS `stdout`
   leer bleiben. Der Lauf MUSS auf `stderr` ein JSON-Fehlerobjekt mit
   stabilem Fehlercode und verständlicher Meldung ausgeben und mit einem
@@ -695,7 +733,7 @@ this independently of a real workspace.
 | ID | Beobachtbares Ergebnis / Observable outcome | Intake |
 |---|---|---|
 | SC-001 | Zwei Läufe mit umsortierten Eingabelisten zeigen dieselben drei erwarteten Arbeitskopien und dieselben Werkzeugbeobachtungen in unveränderter Reihenfolge. Die Git-Fakten und die Werkzeugverfügbarkeit bleiben bei unveränderten Testbedingungen gleich. Eine weitere Arbeitskopie in der Wurzel bleibt ohne Listeneintrag ungelesen. / Two runs with reordered input lists show the same three expected working copies and tool observations in an unchanged order. Git facts and tool availability stay the same under unchanged test conditions. An additional working copy in a root is left unread if absent from the list. | AC-001 |
-| SC-002 | Die Fehlerfälle nach US-3 liefern unterscheidbare Status und strukturierte Fehler. Fehlende oder unlesbare Git-Metadaten einer gültig gelisteten Kopie ergeben `Unavailable` für alle drei Git-Fakten, mit erhaltenen Kennungen. Ein Kennungskonflikt ergibt null Lesezugriffe auf die betroffenen Git-Metadaten. Ein Wechsel von Branch oder HEAD während der Erfassung ergibt `Unknown` für alle drei Git-Fakten der betroffenen Kopie. Belegte Beobachtungen anderer Kopien bleiben erhalten. / The US-3 failure cases yield distinct states and structured errors. Missing or unreadable metadata for a validly listed copy makes all three Git facts Unavailable while retaining both identifiers. An identifier conflict causes zero reads of affected Git metadata. A branch or HEAD change during capture makes all three Git facts of the affected copy Unknown. Supported observations of other copies are retained. | AC-002, negative evidence |
+| SC-002 | Die Fehlerfälle nach US-3 liefern unterscheidbare Status und strukturierte Fehler. Fehlende oder unlesbare Git-Metadaten einer gültig gelisteten Kopie ergeben `Unavailable` für alle drei Git-Fakten, mit erhaltenen Kennungen. Reichen erlaubte Metadaten für die Arbeitsbaumklasse nicht aus, ergibt sich `Unknown` für diese Klasse mit strukturiertem Fehler und null Lesezugriffen auf Arbeitsdateiinhalte. Ein Kennungskonflikt ergibt null Lesezugriffe auf die betroffenen Git-Metadaten. Ein Wechsel von Branch oder HEAD während der Erfassung ergibt `Unknown` für alle drei Git-Fakten der betroffenen Kopie. Belegte Beobachtungen anderer Kopien bleiben erhalten. / The US-3 failure cases yield distinct states and structured errors. Missing or unreadable metadata for a validly listed copy makes all three Git facts Unavailable while retaining both identifiers. Insufficient permitted metadata yields Unknown for the worktree class, a structured error and zero reads of working-file contents. An identifier conflict causes zero reads of affected Git metadata. A branch or HEAD change during capture makes all three Git facts of the affected copy Unknown. Supported observations of other copies are retained. | AC-002, negative evidence |
 | SC-003 | Zwei Arbeitskopien desselben logischen Repositorys liefern dieselbe Repository-Kennung und zwei unterscheidbare Arbeitskopie-Kennungen, auch wenn beide auf demselben Host liegen. Die Arbeitskopie-Kennung bleibt bei geändertem Branch oder HEAD gleich. Bei derselben physischen Arbeitskopie auf Host und Sandbox bleibt die Arbeitskopie-Kennung gleich, während die Host- oder Node-Kennung die Beobachtungen unterscheidet. / Two working copies of the same logical repository yield one shared repository identifier and two distinct working-copy identifiers, even on the same host. The working-copy identifier stays the same when its branch or HEAD changes. For the same physical working copy on a host and sandbox, the working-copy identifier is shared and the host or node identifier distinguishes the observations. | AC-003 |
 | SC-004 | Beide Darstellungen enthalten bei allen positiven und negativen Testaufnahmen dieselben fachlichen Informationen, dieselbe Version und dieselbe Fehlerliste. Die Fehlerliste erhält einen Beobachtungsverweis nur bei eindeutiger, datensparsamer Zuordnung. / Both views convey the same domain information, version and error list for all positive and negative test snapshots. The error list includes an observation reference only when attribution is unambiguous and data-minimised. | AC-005 |
 | SC-005 | Jede Erkennungsprüfung verursacht null Schreibzugriffe. Git-Metadaten in einer zweiten Wurzel liefern die erwarteten Fakten, wenn beide Wurzeln freigegeben sind. Ohne Freigabe gibt es null Lesezugriffe am jeweiligen Ziel. Die Werkzeugprüfung meldet nur im freigegebenen Suchbereich als ausführbar erkannte Werkzeuge als verfügbar und startet null geprüfte Werkzeuge. Kein vorbereiteter sensibler Testwert erscheint in einer Ausgabe. / Every discovery case causes zero writes. Git metadata in a second root yields the expected facts when both roots are authorised. Without authorisation there are zero reads at the relevant target. Tool checks report availability only for executables identified within the authorised search scope and start zero checked tools. No planted sensitive value appears in either output. | AC-007 |

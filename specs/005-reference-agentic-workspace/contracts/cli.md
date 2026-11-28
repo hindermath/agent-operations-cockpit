@@ -21,9 +21,9 @@ EN: The proposed invocation is `aoc snapshot --format json` or `aoc snapshot --f
 }
 ```
 
-DE: Syntaxfehler, doppelte JSON-Schlüssel, zusätzliche Felder, eine unbrauchbare obligatorische Hülle oder leere Repo- und Werkzeuglisten ergeben `INVALID_REQUEST`. Wurzeln, Arbeitskopien und Werkzeuganfragen werden vor Zugriff einzeln geprüft. Gültige Einträge werden trotz ablehnbarer Einzelfehler bearbeitet. Eine strukturell zugelassene Eingabe kann eine Momentaufnahme mit Fehlerliste und ohne beobachtbare Einträge liefern, etwa wenn alle ausdrücklich benannten Wurzeln in Konflikt stehen. Das leitet keine Ersatzfreigabe ab. Die erlaubten Felder und ihre Zusammenhänge stehen im Datenmodell.
+DE: Syntaxfehler, doppelte JSON-Schlüssel, zusätzliche Felder, eine unbrauchbare obligatorische Hülle oder leere Repo- und Werkzeuglisten ergeben `INVALID_REQUEST`. Wurzeln, Arbeitskopien und Werkzeuganfragen werden vor Zugriff einzeln geprüft. Gültige Einträge werden trotz ablehnbarer Einzelfehler bearbeitet. Bleibt nach der Prüfung keine freigegebene Wurzel übrig, endet der Aufruf ohne Snapshot mit `NO_AUTHORISED_ROOT`. Das gilt auch, wenn sämtliche Wurzeln abgewiesen werden. Es gibt keine Ersatzwurzel. Die erlaubten Felder und ihre Zusammenhänge stehen im Datenmodell.
 
-EN: Malformed JSON, duplicate JSON keys, extra properties, an unusable required envelope, or empty repository and tool lists produce INVALID_REQUEST. Validate roots, working copies and tools before accessing them. Process valid entries despite rejectable individual faults. A structurally admitted request can return a snapshot with diagnostics and no observable entries, for example if all explicitly named roots conflict. Derive no substitute authority. See the data model for permitted fields and relationships. [Datenmodell / Data model](../data-model.md)
+EN: Malformed JSON, duplicate JSON keys, extra properties, an unusable required envelope, or empty repository and tool lists produce INVALID_REQUEST. Validate roots, working copies and tools before accessing them. Process valid entries despite rejectable individual faults. If no authorised root remains after validation, the invocation returns `NO_AUTHORISED_ROOT` without a snapshot. This includes rejection of all supplied roots. There is no fallback root. See the data model for permitted fields and relationships. [Datenmodell / Data model](../data-model.md)
 
 ## Kanonisches JSON 1.0 / Canonical JSON 1.0
 
@@ -62,6 +62,18 @@ DE: Das Beispiel ist eingerückt, damit die Struktur lesbar ist. Meldungen komme
 
 EN: The example is indented for readability. Diagnostics use a fixed German/English catalogue. Never copy rejected values, native exception or path text, local tool output or sensitive metadata into it. Validate permitted fields against contract boundaries before rendering. Withhold any Git value that cannot be released and mark it unproven. Automatic checks cannot prove that arbitrary caller-supplied IDs contain no secrets. The caller's FR-007 obligation still applies.
 
+DE: Bei unzureichenden erlaubten Metadaten für die Arbeitsbaumklasse gibt der
+Snapshot `workingTree: Unknown` und den strukturierten Fehler
+`GIT_FACT_UNPROVEN` aus. Der Fehler verweist auf die betroffene Arbeitskopie,
+wenn er eindeutig und datensparsam zugeordnet werden kann. Belegte Branch-
+und HEAD-Angaben bleiben erhalten. Arbeitsdateiinhalte werden nicht gelesen.
+
+EN: If permitted metadata is insufficient to establish the worktree class,
+the snapshot reports `workingTree: Unknown` and a `GIT_FACT_UNPROVEN`
+diagnostic. The error references the affected working copy when attribution
+is unambiguous and data-minimised. Verified branch and HEAD values remain.
+Discovery does not read working-file contents.
+
 ## Text und Prozessstatus / Text and process status
 
 DE: Text enthält dieselben Felder, Werte, Zustände und Fehlerbezüge wie JSON. Gut lesbare Überschriften und Bezeichnungen erscheinen DE zuerst und EN danach. Die Erfassung eines Branches namens `Detached` zeigt Zustand `Named` und den Namen separat. Keine ANSI-Sequenzen. Zeilen- und Steuerzeichen in Werten dürfen die Darstellung nicht verändern. Prüfen lässt sich die Parität mit demselben Snapshot-Modell und einer festen Uhr.
@@ -72,6 +84,7 @@ EN: Text carries the same fields, values, states and error references as JSON. R
 | --- | --- | --- | --- |
 | Gültiger Snapshot, auch mit Teilfehlern / Valid snapshot, including partial failures | Vollständige gewählte Darstellung / Complete selected projection | Leer / Empty | `0` |
 | Ungültige Eingabe oder Option / Invalid input or option | Leer / Empty | Ein JSON-Objekt / One JSON object, `INVALID_REQUEST` | `2` |
+| Keine freigegebene Wurzel nach der Prüfung / No authorised root after validation | Leer / Empty | Ein JSON-Objekt / One JSON object, `NO_AUTHORISED_ROOT` | `2` |
 | Snapshot kann intern nicht erzeugt oder validiert werden / Internal model or rendering failure | Leer / Empty | Ein JSON-Objekt / One JSON object, `SNAPSHOT_FAILURE` | `1` |
 
 ```json
