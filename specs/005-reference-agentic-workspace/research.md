@@ -19,6 +19,25 @@
 - **Alternativen / Alternatives** · Ein Standard-Git-Unterprozess kann Index, fremde Konfiguration und weitere Pfade berühren. Eine Bibliothek mit unkontrollierten Dateizugriffen ist ebenfalls ungeeignet. Git darf später getrennt von Discovery synthetische Tests vorbereiten oder erwartete Ergebnisse berechnen. / A standard Git subprocess can touch the index, external configuration and other locations. A library with uncontrolled file access is also unsuitable. Git may separately prepare synthetic tests or compute expected results.
 - **Grenzprüfung / Boundary proof** · Keine Präfixprüfung auf Pfadzeichenketten. Betriebssystemgerechte Dateisystemidentität für Freigaben, Verweise und Dubletten verwenden. Pfad außerhalb der Wurzel, Symlink/Junction, Wechsel zwischen Prüfung und Lesen, verknüpfte Git-Arbeitskopie und Ablehnungsfall instrumentieren. Bei nicht belegbarer Zielidentität den Zugriff ablehnen. / Do not rely on string prefix checks. Use platform filesystem identity for authorisation, links and duplicates. Instrument outside-root paths, symlinks or junctions, changes between checking and reading, linked Git working copies and denial. Fail closed when target identity cannot be established.
 
+### Metadaten-Nachweis für US-1.4 / Metadata evidence for US-1.4
+
+DE: Die fünf Pflichtfälle verwenden kontrollierte Repositories mit regulärem Checkout, vollständig prüfbaren Metadaten und bekannter wirksamer Ignore-Konfiguration. Die Testvorbereitung setzt keine impliziten Freigaben für Discovery. Die Erfassung darf ausschließlich erlaubte Git- und Dateisystemmetadaten verwenden. In allen sechs Fällen werden null Lesezugriffe auf Arbeitsdateiinhalte nachgewiesen.
+
+EN: The five required cases use controlled repositories with a regular checkout, fully inspectable metadata and known effective ignore configuration. Fixture setup grants Discovery no implicit authority. Capture may use only permitted Git and filesystem metadata. All six cases demonstrate zero working-file content reads.
+
+| Fall / Case | Belastbarer Nachweis / Reliable evidence | Ergebnis / Outcome |
+| --- | --- | --- |
+| Unverändert / Unchanged | HEAD-Baum und Index sind leer. Vollständige Auflistung zeigt keine Arbeitsdateien. / HEAD tree and index are empty. A complete listing finds no working files. | `Clean` |
+| Nur neue ignorierte Dateien / Only new ignored files | HEAD-Baum und Index sind leer. Alle Arbeitsdateieinträge fallen nachweislich unter eine wirksame Regel aus freigegebenem `.git/info/exclude`. / HEAD tree and index are empty. Every working-file entry is demonstrably ignored by an effective rule from authorised `.git/info/exclude`. | `Clean` |
+| Vorgemerkte Änderung / Staged change | Index und HEAD-Baum belegen einen Unterschied. / The index and HEAD tree show a difference. | `Dirty` |
+| Nicht vorgemerkte Änderung / Unstaged change | Eine regulär ausgecheckte, im Index geführte Datei fehlt. Index und HEAD-Baum stimmen überein. / A normally checked-out, indexed file is missing. The index matches the HEAD tree. | `Dirty` |
+| Neue unignorierte Datei / New unignored file | Die Auflistung zeigt eine Datei außerhalb des Index. Alle wirksamen Ausschlussregeln sind bekannt und treffen auf sie nicht zu. / The listing shows a file outside the index. All effective ignore rules are known and leave it unignored. | `Dirty` |
+| Unzureichende Metadaten / Insufficient metadata | Eine Arbeitsdatei ist vorhanden. Ihre Übereinstimmung mit dem Index lässt sich aus erlaubten Metadaten nicht belegen. / A working file exists, but permitted metadata cannot prove it matches the index. | `Unknown` mit / with `GIT_FACT_UNPROVEN`. Belegte Branch- und HEAD-Werte bleiben erhalten. / Verified branch and HEAD values remain. |
+
+DE: Gleiche Dateigröße und gleiche Zeitstempel beweisen `Clean` nicht. Unbekannte oder nicht freigegebene wirksame Ausschlussregeln dürfen nicht als leer gelten. Bleibt ein entscheidender Nachweis offen, gilt `Unknown`, sofern keine andere Änderung `Dirty` bereits belegt.
+
+EN: Equal file sizes and timestamps do not establish Clean. Unknown or unauthorised effective ignore rules cannot be treated as empty. If material evidence is missing, report Unknown unless another observed change already establishes Dirty. [Git-Status / Git status](https://git-scm.com/docs/git-status#_description) · [Git-Ausschlussregeln / Git ignore rules](https://git-scm.com/docs/gitignore#_description) · [Git und Zeitstempel / Racy Git](https://git-scm.com/docs/racy-git)
+
 ## Werkzeugstatus / Tool status
 
 - **Entscheidung / Decision** · Pro Lauf explizite Suchverzeichnisse innerhalb freigegebener Wurzeln verwenden. Den angefragten Werkzeugnamen und für die Plattform belegte Ausführbarkeit auswerten. / Use explicit search directories within approved roots per run. Inspect the requested tool name and evidence of executability on the current platform.

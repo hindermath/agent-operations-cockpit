@@ -25,6 +25,10 @@ DE: Syntaxfehler, doppelte JSON-Schlüssel, zusätzliche Felder, eine unbrauchba
 
 EN: Malformed JSON, duplicate JSON keys, extra properties, an unusable required envelope, or empty repository and tool lists produce INVALID_REQUEST. Validate roots, working copies and tools before accessing them. Process valid entries despite rejectable individual faults. If no authorised root remains after validation, the invocation returns `NO_AUTHORISED_ROOT` without a snapshot. This includes rejection of all supplied roots. There is no fallback root. See the data model for permitted fields and relationships. [Datenmodell / Data model](../data-model.md)
 
+DE: Trägt mindestens ein Wurzelkennungskonflikt dazu bei, dass keine freigegebene Wurzel verbleibt, enthält das einzelne fatale JSON-Fehlerobjekt zusätzlich `"causes": ["ROOT_ID_CONFLICT"]`. `causes` ist nur bei `NO_AUTHORISED_ROOT` zulässig. Ohne beteiligten Konflikt entfällt das Feld. Verbleibt eine freigegebene Wurzel, gehört `ROOT_ID_CONFLICT` in die gemeinsame Fehlerliste des gültigen Snapshots. Es werden keine Pfade oder Kennungen als Ursachen ausgegeben.
+
+EN: If a root identifier conflict contributes to no authorised root remaining, the single fatal JSON error object also includes `"causes": ["ROOT_ID_CONFLICT"]`. The field is allowed only with `NO_AUTHORISED_ROOT` and is omitted if no conflict contributed. If an authorised root remains, `ROOT_ID_CONFLICT` belongs in the valid snapshot's shared error list. Causes contain no paths or identifiers.
+
 ## Kanonisches JSON 1.0 / Canonical JSON 1.0
 
 DE: Ein kompaktes UTF-8-Dokument ohne BOM oder abschließenden Zeilenumbruch. Objektfelder erscheinen in der Reihenfolge der jeweiligen `properties` im Schema. Escaping folgt `System.Text.Json` mit `JavaScriptEncoder.Default` unter der freigegebenen .NET-11-Laufzeit. Referenz-Fixtures fixieren auch Escape-Sequenzen für Sonderzeichen. Eine abweichende Bytefolge muss im Vertrag bewertet werden. `capturedAt` hat UTC-Suffix `Z` und sieben Dezimalstellen für Sekundenbruchteile. Repositories werden nach `workingCopyId` sortiert, Werkzeuge nach `tool`, jeweils ordinal unter Beachtung der Groß- und Kleinschreibung. Identische Werkzeugnamen ergeben eine Beobachtung. Die gemeinsame Fehlerliste sortiert nach `code`, dann nach Verweisart und Kennung, dann nach deutschem und englischem Meldungstext. Fehlende Verweise kommen beim gleichen Code zuerst. Gleichwertige Eingaben ergeben bei gleichen Beobachtungen und gleicher Testuhr dieselben Bytes.
@@ -89,8 +93,9 @@ EN: Text carries the same fields, values, states and error references as JSON. R
 
 ```json
 {
-  "code": "INVALID_REQUEST",
-  "message": {"de": "Die Eingabe ist ungültig.", "en": "The request is invalid."}
+  "code": "NO_AUTHORISED_ROOT",
+  "message": {"de": "Keine freigegebene Wurzel verbleibt.", "en": "No authorised root remains."},
+  "causes": ["ROOT_ID_CONFLICT"]
 }
 ```
 

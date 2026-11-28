@@ -641,8 +641,12 @@ this independently of a real workspace.
   including a snapshot with partial failures.*
 
   Ein gültiger Snapshot setzt mindestens eine nach der Prüfung verbleibende
-  freigegebene Wurzel voraus. / *A valid snapshot requires at least one
-  authorised root remaining after validation.*
+  freigegebene Wurzel voraus. Hat ein Wurzelkennungskonflikt dazu beigetragen,
+  dass keine freigegebene Wurzel verbleibt, MUSS das fatale JSON-Fehlerobjekt
+  den Konflikt als maschinenlesbare Ursache ausweisen. / *A valid snapshot
+  requires at least one authorised root remaining after validation. If a
+  root identifier conflict contributed to leaving no authorised root,
+  the fatal JSON error object MUST expose the conflict as a machine-readable cause.*
 
   Kann ein Konsolenlauf keinen gültigen Snapshot ausgeben, MUSS `stdout`
   leer bleiben. Der Lauf MUSS auf `stderr` ein JSON-Fehlerobjekt mit
