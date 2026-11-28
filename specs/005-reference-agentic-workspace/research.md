@@ -2,7 +2,7 @@
 
 ## Laufzeit und Projektform / Runtime and layout
 
-- **Entscheidung / Decision** · Plattformneutrales `net11.0` mit C# 15 als TFM-Standard. Eine Produkt-Solution im SLNX-Format mit Core, CLI und Tests ist der Vorschlag für DEC-T02. / Use platform-neutral `net11.0` and its default C# 15. A product SLNX solution containing Core, CLI and tests is the DEC-T02 proposal.
+- **Entscheidung / Decision** · Plattformneutrales `net11.0` mit C# 15 als TFM-Standard. Eine Produkt-Solution im SLNX-Format mit Core, CLI und Tests ist der freigegebene Zuschnitt nach DEC-T02. / Use platform-neutral `net11.0` and its default C# 15. A product SLNX solution containing Core, CLI and tests is the approved DEC-T02 layout.
 - **Begründung / Rationale** · IAD101 bindet die Laufzeit. Core kann ohne OS- oder CLI-Abhängigkeit getestet werden. Die vorhandene Maintenance-Solution behält ihre Test- und Liefergrenze. / IAD101 binds the runtime. Core can be tested without operating-system or CLI dependencies. The existing maintenance solution retains its test and delivery boundary. [C#-Sprachversionierung / C# language versioning](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-versioning) · [SLNX-Standard / SLNX default](https://learn.microsoft.com/en-us/dotnet/core/compatibility/sdk/10.0/dotnet-new-sln-slnx-default)
 - **Alternativen / Alternatives** · Eine gemeinsame Maintenance-Solution koppelt unabhängige Tests. Eine eigene Domain-Assembly erhöht den Projektumfang, bevor ein weiterer Verbraucher feststeht. / A shared maintenance solution couples independent tests. A separate Domain assembly adds a project before another consumer needs it.
 

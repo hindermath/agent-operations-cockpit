@@ -13,9 +13,9 @@ git diff --check
 
 ## Geplante Prüfung nach Scaffold und Umsetzung / Planned verification after scaffold and implementation
 
-DE: Zuerst auf macOS in einem temporären Fixture-Bereich ausführen. Ein Fixture ist vorbereiteter Testbestand mit bekannter Erwartung. Die Fixtures legen drei gelistete Kopien, eine ungelistete Kopie und Testwerkzeuge an. Alle expliziten Wurzeln liegen im temporären Bereich. Fixture-Aufbau und Messung von Discovery sind getrennt. Die Befehle nutzen die für DEC-T02 vorgeschlagene Solution.
+DE: Zuerst auf macOS in einem temporären Fixture-Bereich ausführen. Ein Fixture ist vorbereiteter Testbestand mit bekannter Erwartung. Die Fixtures legen drei gelistete Kopien, eine ungelistete Kopie und Testwerkzeuge an. Alle expliziten Wurzeln liegen im temporären Bereich. Fixture-Aufbau und Messung von Discovery sind getrennt. Die Befehle nutzen die nach DEC-T02 freigegebene Solution.
 
-EN: Start on macOS using a temporary fixture area. A fixture is prepared test data with a known expected result. Create three listed copies, an unlisted copy and test tools. Keep all explicit roots under the temporary area. Separate fixture setup from measurement of discovery. The commands use the DEC-T02 solution proposal.
+EN: Start on macOS using a temporary fixture area. A fixture is prepared test data with a known expected result. Create three listed copies, an unlisted copy and test tools. Keep all explicit roots under the temporary area. Separate fixture setup from measurement of discovery. The commands use the solution approved under DEC-T02.
 
 ```bash
 dotnet restore AgentOperationsCockpit.slnx
