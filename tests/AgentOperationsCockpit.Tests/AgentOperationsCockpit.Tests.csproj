@@ -1,0 +1,21 @@
+<Project Sdk="MSTest.Sdk/4.5.3">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15.0</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <TestingExtensionsProfile>None</TestingExtensionsProfile>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/AgentOperationsCockpit.Core/AgentOperationsCockpit.Core.csproj" />
+    <ProjectReference Include="../../src/AgentOperationsCockpit.Cli/AgentOperationsCockpit.Cli.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../specs/005-reference-agentic-workspace/contracts/*.schema.json"
+      Link="contracts/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

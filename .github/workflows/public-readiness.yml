@@ -85,18 +85,24 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 11.0.x
       - name: Restore, build, and test approved product projects
+        env:
+          DOTNET_TEST_RUNNER: Microsoft.Testing.Platform
+          TESTINGPLATFORM_TELEMETRY_OPTOUT: '1'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
           $roots = @()
           if (Test-Path src) { $roots += Get-Item src }
           if (Test-Path tests) { $roots += Get-Item tests }
           $manifests = @(
-              Get-ChildItem -Path . -File -Include *.sln,*.slnx,*.csproj
+              Get-ChildItem -LiteralPath . -File | Where-Object Extension -In '.sln', '.slnx', '.csproj'
               foreach ($root in $roots) {
                   Get-ChildItem -Path $root.FullName -Recurse -File -Include *.sln,*.slnx,*.csproj
               }
@@ -110,6 +116,29 @@ jobs:
           if ($solutions.Count -ne 1) {
               throw 'Expected exactly one product solution once product manifests exist.'
           }
-          dotnet restore $solutions[0].FullName
+          "RAW01 revision=$(git rev-parse HEAD) runner=$env:RUNNER_OS/$env:RUNNER_ARCH sdk=$(dotnet --version)"
+          "RAW01 os=$([Runtime.InteropServices.RuntimeInformation]::OSDescription)"
+          # DE: Zeilenenden angleichen; EN: Hash LF-normalised receipt bytes.
+          $decision = (Get-Content -LiteralPath docs/decisions/dec-t02-receipt.md -Raw -Encoding utf8).Replace("`r`n", "`n")
+          $decisionHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($decision))).ToLowerInvariant()
+          "RAW01 decisionSha256=$decisionHash"
+          'RAW01 dotnet restore AgentOperationsCockpit.slnx --locked-mode'
+          dotnet restore $solutions[0].FullName --locked-mode
+          "RAW01 restoreExit=$LASTEXITCODE"
+          'RAW01 dotnet build AgentOperationsCockpit.slnx --no-restore --configuration Release'
           dotnet build $solutions[0].FullName --no-restore --configuration Release
-          dotnet test $solutions[0].FullName --no-build --configuration Release
+          "RAW01 buildExit=$LASTEXITCODE"
+          'RAW01 dotnet test --solution AgentOperationsCockpit.slnx --no-build --configuration Release (Microsoft.Testing.Platform)'
+          $testOutput = @(dotnet test --solution $solutions[0].FullName --no-build --configuration Release -- --show-test-results passed --show-stdout All)
+          $testOutput
+          "RAW01 testExit=$LASTEXITCODE"
+          $evidenceLines = @($testOutput | Where-Object { $_ -match 'RAW01 evidence \{' })
+          if ($evidenceLines.Count -ne 1) { throw 'Expected exactly one RAW-01 native fixture evidence line.' }
+          $evidenceJson = [regex]::Match($evidenceLines[0], 'RAW01 evidence (\{.*\})').Groups[1].Value
+          $evidence = $evidenceJson | ConvertFrom-Json
+          if (-not $evidence.payloadSha256 -or $evidence.fixtureBefore -ne $evidence.fixtureAfter -or
+              $evidence.NativeOpenAttempts -le 0 -or $evidence.MetadataByteReads -ne 18 -or
+              $evidence.WritableOpenAttempts -ne 0 -or $evidence.deniedTargetReads -ne 0 -or
+              $evidence.toolCanaryTriggered) {
+              throw 'RAW-01 native fixture evidence is incomplete or unsafe.'
+          }

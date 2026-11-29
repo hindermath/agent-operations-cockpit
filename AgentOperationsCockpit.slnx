@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/AgentOperationsCockpit.Core/AgentOperationsCockpit.Core.csproj" />
+  <Project Path="src/AgentOperationsCockpit.Cli/AgentOperationsCockpit.Cli.csproj" />
+  <Project Path="tests/AgentOperationsCockpit.Tests/AgentOperationsCockpit.Tests.csproj" />
+</Solution>

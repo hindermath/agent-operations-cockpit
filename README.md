@@ -8,20 +8,23 @@ Entwicklungsumgebungen. „Agentisch“ bedeutet hier: KI-Werkzeuge bearbeiten k
 begrenzte Aufgaben mit dokumentierter Autorität, Evidence (prüfbaren
 Nachweisen) und menschlichen Stop-Gates.
 
-Der aktuelle Stand enthält ausschließlich die Wissens-, Governance- und
-Lastenheftgrundlage. Es gibt noch keinen Produktcode. Eine konkrete
-.NET-Version, ein Testframework, Logging, IPC (Kommunikation zwischen
-Prozessen), Native AOT und Hardwareadapter sind bewusst nicht festgelegt.
+Neben der Wissens-, Governance- und Lastenheftgrundlage gibt es für RAW-01
+eine lokale, rein lesende Referenz-CLI. Sie erfasst freigegebene Git- und
+Werkzeugmetadaten und gibt eine Momentaufnahme als JSON oder Text aus.
+Der lokale Nachweis ist keine plattformübergreifende Produktfreigabe.
+Logging, Kommunikation zwischen Prozessen, Native AOT und Hardwareadapter
+gehören nicht zu RAW-01.
 
 *Agent Operations Cockpit (AOC) is a public C#/.NET level-2 project for the
 traceable observation and later control of agentic development environments.
 Here, “agentic” means that AI tools work on clearly bounded tasks with
 documented authority, evidence, and human stop gates.*
 
-*The current state contains only the knowledge, governance, and requirements
-baseline. No product code exists yet. The exact .NET version, test framework,
-logging, inter-process communication (IPC), Native AOT, and hardware adapters
-are intentionally undecided.*
+*Alongside the knowledge, governance and requirements baseline, RAW-01 adds
+a local, read-only reference CLI. It captures authorised Git and tool metadata
+and emits a snapshot as JSON or text. Local evidence is not a cross-platform
+product release. Logging, inter-process communication, Native AOT, and hardware
+adapters are not part of RAW-01.*
 
 ## Zielgruppe und Barrierefreiheit / Audience and accessibility
 
@@ -92,6 +95,22 @@ at their current paths. Run the read-only check with
 `python3 scripts/validate-aoc-raw-review-gate.py`. Later runs also require completed binding
 predecessors, current evidence and a separate request. Eligible identifies
 the selected candidate.*
+
+### RAW-01 lokal ausprobieren / Try RAW-01 locally
+
+Verwende den [RAW-01-Quickstart](specs/005-reference-agentic-workspace/quickstart.md)
+für .NET 11, den lokalen Build und die beiden Ausgabeformen. Gib nur eine
+Testwurzel mit synthetischen Daten frei. Die CLI startet weder Git noch die
+geprüften Werkzeuge; unbelegte Fakten bleiben als solche sichtbar.
+Die [Abnahmeübersicht](specs/005-reference-agentic-workspace/verification.md)
+trennt ausgeführte Prüfungen von ausstehenden Nachweisen.
+
+Use the [RAW-01 quickstart](specs/005-reference-agentic-workspace/quickstart.md)
+for .NET 11, the local build, and both output formats. Grant only a test root
+with synthetic data. The CLI starts neither Git nor the inspected tools;
+unproven facts are marked explicitly. The
+[verification record](specs/005-reference-agentic-workspace/verification.md)
+keeps executed checks separate from pending evidence.
 
 ## Governance und Spec-kit / Governance and Spec Kit
 

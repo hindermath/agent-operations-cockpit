@@ -54,3 +54,22 @@ review. Complete it before real-data use, regulated deployment or publication,
 whichever trigger comes first.
 
 [Vertragsgrenzen / Contract boundaries](../../specs/005-reference-agentic-workspace/spec.md)
+
+## Wiedervorlage zur lokalen Implementierung / Local implementation reassessment
+
+DE: Der lokale Lauf ergänzt keine Speicherung, Telemetrie, externe
+Empfänger, KI-Laufzeitfunktion oder regulierten Betrieb. Die
+DSGVO-Entwurfsprüfung bleibt anwendbar: Ausgaben enthalten keine lokalen
+Pfade; technische Datenminimierung ersetzt weder eine Rechtsgrundlage noch
+die Prüfung realer Branch-Namen und Kennungen. Die bestehenden Auslöser
+für NIS2, CRA, KI-VO und DORA bleiben offen für Betreiberprüfung, wenn der
+entsprechende Einsatz, die Bereitstellung oder eine neue Funktion vorliegt.
+Keine Aussage zur Rechtskonformität einer späteren Nutzung.
+
+EN: The local implementation adds no persistence, telemetry, external
+recipients, AI runtime feature or regulated operation. GDPR design review
+still applies: outputs omit local paths. Technical minimisation does not
+replace a lawful basis or review of real branch names and identifiers.
+Reassess the existing NIS2, CRA, AI Act and DORA triggers if a relevant
+operator use, distribution or feature arises. This is not a legal
+compliance finding for later use.
