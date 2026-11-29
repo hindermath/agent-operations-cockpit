@@ -26,7 +26,7 @@ DE: Zuerst auf macOS in einem temporären Fixture-Bereich ausführen. Ein Fixtur
 EN: Start on macOS using a temporary fixture area. A fixture is prepared test data with a known expected result. Create three listed copies, an unlisted copy and test tools. Keep all explicit roots under the temporary area. Separate fixture setup from measurement of discovery. The commands use the solution approved under DEC-T02.
 
 ```bash
-dotnet restore AgentOperationsCockpit.slnx
+dotnet restore AgentOperationsCockpit.slnx --locked-mode
 dotnet build AgentOperationsCockpit.slnx --configuration Release --no-restore
 DOTNET_TEST_RUNNER=Microsoft.Testing.Platform TESTINGPLATFORM_TELEMETRY_OPTOUT=1 \
   dotnet test --solution AgentOperationsCockpit.slnx --configuration Release --no-build
@@ -40,6 +40,48 @@ EN: Use the same Bash command on Linux. On Windows set both runner variables onl
 aoc snapshot --format json < request.json
 aoc snapshot --format text < request.json
 ```
+
+DE: Ohne lokale Installation rufst du die gebaute CLI über `dotnet` auf.
+Das Beispiel prüft nur das Testwerkzeug `example-tool` im angegebenen
+Suchordner. Ersetze `/absolute/test-root` durch einen vorhandenen absoluten
+Pfad zu einem Testordner ohne umgeleitete Pfadsegmente. Unter Windows wird
+ein lokaler Laufwerkspfad gebraucht. Verwende keine realen Zugangsdaten in
+Kennungen oder Branch-Namen.
+
+EN: Without local installation, run the built CLI through `dotnet`. The
+example checks only `example-tool` in the specified directory. Replace
+`/absolute/test-root` with the absolute path to an existing fixture folder
+with no redirected path segments. Use a local drive path on Windows. Do not
+put real credentials in identifiers or branch names.
+
+```json
+{"nodeId":"node-demo","roots":[{"rootId":"demo","path":"/absolute/test-root"}],"repositories":[],"tools":["example-tool"],"toolSearch":[{"rootId":"demo","relativePath":"."}]}
+```
+
+```bash
+dotnet src/AgentOperationsCockpit.Cli/bin/Release/net11.0/aoc.dll snapshot --format json < request.json
+dotnet src/AgentOperationsCockpit.Cli/bin/Release/net11.0/aoc.dll snapshot --format text < request.json
+```
+
+```powershell
+$request = Get-Content -Raw -Encoding utf8 -LiteralPath request.json
+$request | dotnet src/AgentOperationsCockpit.Cli/bin/Release/net11.0/aoc.dll snapshot --format json
+$request | dotnet src/AgentOperationsCockpit.Cli/bin/Release/net11.0/aoc.dll snapshot --format text
+```
+
+DE: Fehlt das Werkzeug im erlaubten Ordner, liefert die CLI einen gültigen
+Snapshot mit `TOOL_NOT_FOUND` und Exit 0. Fehlende Belege ergeben
+`Unknown`, nicht eine Vermutung. Die CLI begrenzt die Eingabe auf 1 MiB
+und 512 Einträge pro Liste. Sie folgt keinen Dateisystem-Verweisen. Git-
+Metadaten erfasst sie nur für gelistete Kopien; bei Git-Formaten oder
+Ignore-Regeln ohne sicheren Nachweis bleibt der Arbeitsbaumzustand offen.
+
+EN: If the tool is absent from the authorised directory, the CLI returns
+a valid snapshot with `TOOL_NOT_FOUND` and exit 0. Unproven facts are
+`Unknown`, never guesses. Input is limited to 1 MiB and 512 entries per
+list. The CLI does not follow filesystem redirections. It captures Git
+metadata only for listed working copies; unproven Git formats or ignore
+rules can leave the worktree state unknown.
 
 | Fall / Case | Erwartung / Expected result |
 | --- | --- |

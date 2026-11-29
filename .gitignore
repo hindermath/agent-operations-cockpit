@@ -40,6 +40,7 @@
 !.github/workflows/**
 
 # --- Quellcode / Source code ---
+!/AgentOperationsCockpit.slnx
 !src/
 !tests/
 !docs/
@@ -55,6 +56,15 @@
 # *.suo
 # packages/
 # .vs/
+
+# Produktgerüst / Product scaffold: build and test outputs, not source or locks.
+/src/AgentOperationsCockpit.Core/bin/
+/src/AgentOperationsCockpit.Core/obj/
+/src/AgentOperationsCockpit.Cli/bin/
+/src/AgentOperationsCockpit.Cli/obj/
+/tests/AgentOperationsCockpit.Tests/bin/
+/tests/AgentOperationsCockpit.Tests/obj/
+/tests/AgentOperationsCockpit.Tests/TestResults/
 
 # NuGet-Restore-Artefakte der Maintenance-TUI / Maintenance TUI NuGet restore outputs
 /scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/obj/

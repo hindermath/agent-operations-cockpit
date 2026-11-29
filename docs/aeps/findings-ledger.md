@@ -1184,3 +1184,28 @@ Ready Single review confirms the existing evidence chain; the framework
 choice remains specific to AOC.*
 
 [Hashgebundenes AEPS-Receipt / Hash-bound AEPS receipt](receipts/2026-11-29-raw-01-mstest-ready.md)
+
+### Isolierte Paketprobe T004 / Isolated T004 package probe
+
+Keine neue AEPS-Evidence. Die konkrete macOS-Probe scheiterte vor der
+Testerkennung; der Paketkandidat wurde nicht übernommen. /
+*No new AEPS evidence. The specific macOS probe stopped before test
+discovery; the candidate was not adopted.*
+
+[AEPS-Receipt zur Paketprobe / AEPS package-probe receipt](receipts/2026-11-29-raw-01-mstest-probe.md)
+
+### RAW-01 lokale Implementierung / RAW-01 local implementation
+
+Zusätzliche lokale Evidence zu `AEPS-FIND-AOC-006`, `009` und `010`:
+Die native Lesegrenze, kanonische Nutzlast, unabhängige Plattformnachweise
+und Assistenztechnik werden getrennt bewertet. Kein Reifegradwechsel und
+kein Handoff. / Additional local evidence: native read boundaries,
+canonical payload, independent platform evidence and assistive technology
+are assessed separately. No maturity change or handoff.
+
+[AEPS-Receipt zur lokalen Umsetzung / Local implementation AEPS receipt](receipts/2026-11-29-raw-01-local-implementation.md)
+
+Die Nachprüfung mit getrenntem Cache bestand bei gleichen Paketversionen.
+Der Befund bleibt AOC-spezifisch, ohne neuen Preset-Kandidaten. /
+*The follow-up passed with a separate cache and identical package versions.
+The observation remains specific to AOC and creates no preset candidate.*

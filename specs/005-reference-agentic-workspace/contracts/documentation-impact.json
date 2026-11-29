@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "005-reference-agentic-workspace",
+  "entries": [
+    {
+      "changeId": "CHG005",
+      "scope": "Lokale RAW-01-Referenz-CLI / Local RAW-01 reference CLI",
+      "decision": "UpdateRequired",
+      "rationale": "Der neue CLI-Einstieg braucht Beispiele, Status- und Freigabegrenzen. / The new CLI entry point needs examples, status meanings and read-authority limits.",
+      "owner": "AOC RAW-01 Maintainer",
+      "audiences": ["IT-Auszubildende / IT apprentices", "Maintainer und Prüfer / Maintainers and reviewers"],
+      "readerPaths": ["README -> Quickstart -> CLI contract", "Quickstart -> verification -> outstanding checks"],
+      "canonicalSource": "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md",
+      "navigationImpact": "README verweist auf den Quickstart und den Abnahmestand. / README links to the quickstart and current verification.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "DE-first / EN-second, CEFR B2; both languages appear together.",
+      "languagePartners": [],
+      "platformAndExampleProof": "specs/005-reference-agentic-workspace/verification.md records executed macOS examples and distinguishes pending native and assistive technology checks.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "documents": ["README.md", "specs/005-reference-agentic-workspace/quickstart.md", "docs/architecture/raw-01-reference-workspace.md", "docs/accessibility/raw-01-console.md"],
+      "evidence": "specs/005-reference-agentic-workspace/verification.md",
+      "risk": "Keine Aussage über Linux, Windows oder Assistenztechnik ohne Laufnachweis. / No Linux, Windows or assistive-technology claim without execution evidence.",
+      "criticality": "Usage",
+      "reevaluationTrigger": "Plattformnachweise, CLI-Vertrag, neue Paketabhängigkeit oder Lieferumfang ändern sich. / Revisit when platform evidence, CLI contract, dependencies or delivery scope change."
+    }
+  ]
+}

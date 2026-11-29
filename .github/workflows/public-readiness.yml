@@ -85,18 +85,24 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 11.0.x
       - name: Restore, build, and test approved product projects
+        env:
+          DOTNET_TEST_RUNNER: Microsoft.Testing.Platform
+          TESTINGPLATFORM_TELEMETRY_OPTOUT: '1'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
           $roots = @()
           if (Test-Path src) { $roots += Get-Item src }
           if (Test-Path tests) { $roots += Get-Item tests }
           $manifests = @(
-              Get-ChildItem -Path . -File -Include *.sln,*.slnx,*.csproj
+              Get-ChildItem -LiteralPath . -File | Where-Object Extension -In '.sln', '.slnx', '.csproj'
               foreach ($root in $roots) {
                   Get-ChildItem -Path $root.FullName -Recurse -File -Include *.sln,*.slnx,*.csproj
               }
@@ -110,6 +116,20 @@ jobs:
           if ($solutions.Count -ne 1) {
               throw 'Expected exactly one product solution once product manifests exist.'
           }
-          dotnet restore $solutions[0].FullName
+          "RAW01 revision=$(git rev-parse HEAD) runner=$env:RUNNER_OS/$env:RUNNER_ARCH sdk=$(dotnet --version)"
+          "RAW01 os=$([Runtime.InteropServices.RuntimeInformation]::OSDescription)"
+          "RAW01 decisionSha256=$((Get-FileHash docs/decisions/dec-t02-receipt.md -Algorithm SHA256).Hash.ToLowerInvariant())"
+          $env:AOC_RAW01_NATIVE_PROOF = Join-Path $env:RUNNER_TEMP 'raw01-native-proof.json'
+          'RAW01 dotnet restore AgentOperationsCockpit.slnx --locked-mode'
+          dotnet restore $solutions[0].FullName --locked-mode
+          "RAW01 restoreExit=$LASTEXITCODE"
+          'RAW01 dotnet build AgentOperationsCockpit.slnx --no-restore --configuration Release'
           dotnet build $solutions[0].FullName --no-restore --configuration Release
-          dotnet test $solutions[0].FullName --no-build --configuration Release
+          "RAW01 buildExit=$LASTEXITCODE"
+          'RAW01 dotnet test --solution AgentOperationsCockpit.slnx --no-build --configuration Release (Microsoft.Testing.Platform)'
+          dotnet test --solution $solutions[0].FullName --no-build --configuration Release
+          "RAW01 testExit=$LASTEXITCODE"
+          if (-not (Test-Path -LiteralPath $env:AOC_RAW01_NATIVE_PROOF -PathType Leaf)) {
+              throw 'RAW-01 native fixture evidence did not run.'
+          }
+          'RAW01 evidence ' + (Get-Content -LiteralPath $env:AOC_RAW01_NATIVE_PROOF -Raw)
