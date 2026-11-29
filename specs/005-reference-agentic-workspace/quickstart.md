@@ -1,10 +1,10 @@
 # RAW-01 prüfen / Verify RAW-01
 
-## Heute prüfbar / Available at Plan
+## Intake-Nachweise prüfen / Verify intake evidence
 
-DE: Vom Repository-Stamm das RAW-Gate lesend prüfen. Es bestätigt Auswahl und aktive Intake-Nachweise. Die zwei Schemas können getrennt mit einem Draft-2020-12-Validator geprüft werden. Nutze dafür die Ausgabebeispiele aus dem CLI-Vertrag und aktiviere die `date-time`-Prüfung. Der Plan enthält weder ein Produktprogramm noch ausführbare Produkttests.
+DE: Vom Repository-Stamm das RAW-Gate lesend prüfen. Es bestätigt das RAW-01-Archiv, die Auswahl von RAW-03 und die aktiven Intake-Nachweise. Die zwei Schemas können getrennt mit einem Draft-2020-12-Validator geprüft werden. Nutze dafür die Ausgabebeispiele aus dem CLI-Vertrag und aktiviere die `date-time`-Prüfung.
 
-EN: Run the read-only RAW gate from the repository root. It verifies selection and active intake evidence. Validate both schemas separately with a Draft 2020-12 validator. Use the output examples in the CLI contract and enable date-time format validation. This plan contains no product executable or runnable product tests. [CLI-Vertrag / CLI contract](contracts/cli.md)
+EN: Run the read-only RAW gate from the repository root. It verifies the RAW-01 archive, the RAW-03 selection and active intake evidence. Validate both schemas separately with a Draft 2020-12 validator. Use the output examples in the CLI contract and enable date-time format validation. [CLI-Vertrag / CLI contract](contracts/cli.md)
 
 ```bash
 python3 scripts/validate-aoc-raw-review-gate.py

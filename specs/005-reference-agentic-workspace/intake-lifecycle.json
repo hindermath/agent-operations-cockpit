@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.1",
+  "records": [
+    {
+      "recordVersion": "1.0",
+      "logicalTargetId": "RAW-01",
+      "originalPath": "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md",
+      "archivedPath": "requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md",
+      "originalRawSha256": "027f226cf7fb63f3ac5fcc2f089ada4339452274932f270854c3d7e904098554",
+      "originalNormalizedSha256": "027f226cf7fb63f3ac5fcc2f089ada4339452274932f270854c3d7e904098554",
+      "authoringReceipt": {
+        "path": "specs/intake-authoring-receipts/RAW-01-Reference-Agentic-Workspace.json",
+        "rawSha256": "ab821d14cc8878d2cecbdef987716df64f1e67fba249c6213154f45fdfe1c6c9"
+      },
+      "readySingleReview": {
+        "path": "specs/intake-review-results/raw-01-reference-agentic-workspace-2026-11-29-mstest.json",
+        "rawSha256": "ddd06b27e9ac47876a3c113daa278e4e3a9b40bf839ae526855115eeb30056d3"
+      },
+      "branch": "005-reference-agentic-workspace",
+      "implementationMerge": "396e514f962a1a11a8336b8e3d3eb9ff85786dc1",
+      "archiveRenameCommit": "674c9d449f2b459865f02d334edfa26056ff8d96"
+    }
+  ]
+}

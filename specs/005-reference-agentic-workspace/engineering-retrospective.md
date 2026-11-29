@@ -1,8 +1,9 @@
 # RAW-01 · Technischer Abschluss / Technical closeout
 
 **Stand / Date:** 2026-11-29 · **Git-Basis / Git base:** `288572b`.
-**Status:** T001–T032 technisch abgenommen, Git-Lieferung separat /
-T001–T032 technically verified; Git delivery is separate.
+**Status:** T001–T033 abgeschlossen; Implementierung gemergt, Archivierung
+und Serienübergang separat / T001–T033 complete; implementation merged,
+archival and series transition separate.
 Manueller Spec-Kit-Implement-Lauf, kein Autonomous-Run.
 
 ## 1. Output / Outcome
@@ -84,7 +85,18 @@ promotion candidate. [AEPS-Receipt](../../docs/aeps/receipts/2026-11-29-raw-01-l
   46 Dateien / files, +3.905/−40 Zeilen / lines (Code, Tests, Dokumentation
   und Evidence zusammen / code, tests, docs and evidence combined;
   `git diff --shortstat 288572b c855534`). Keine Zeitmessung / No time measurement.
-- T001–T032 belegt / evidenced; T033 bleibt offen / remains open.
+- T001–T033 belegt / evidenced. Der T033-PR ist kein Folgefeature. /
+  The T033 PR is not a follow-up feature.
 - [PR #82](https://github.com/hindermath/agent-operations-cockpit/pull/82):
   der PR zeigt die abschließenden Pflichtchecks und den tatsächlichen
   Merge-Status. / The PR contains final required checks and actual merge status.
+
+## T033 · Archiv- und Übergabenachweis / Archival and handoff evidence
+
+- [Implementierungsmerge / Implementation merge #82](https://github.com/hindermath/agent-operations-cockpit/pull/82): `396e514f962a1a11a8336b8e3d3eb9ff85786dc1`.
+- Skript-Rename / Script rename: `674c9d449f2b459865f02d334edfa26056ff8d96`.
+- [Archiviertes Lastenheft / Archived intake](../../requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md): unveränderte Bytes / unchanged bytes, SHA-256 `027f226cf7fb63f3ac5fcc2f089ada4339452274932f270854c3d7e904098554`.
+- [Lifecycle](intake-lifecycle.json) bindet den Archivpfad und die unveränderten historischen Reviews und Receipts. / It binds the archived path and the unchanged historical reviews and receipts.
+- [Serienmanifest / Series manifest](../intake-series/aoc-raw-features/manifest.json) und [Receipt](../intake-series-receipts/aoc-raw-features.json): RAW-01 `Completed`, RAW-03 allein `Eligible`. Kein Folgelauf oder Merge der Archivierung. / RAW-01 is Completed and only RAW-03 is Eligible. No follow-up run or archive merge.
+- Bash und PowerShell bestätigten Serien-Receipt, aktive Einzelreviews und beide Reihenfolge-Ansichten (`Current`, 0 Schreibzugriffe). Die Startnachweise von RAW-01 bleiben historisch an PR #82 gebunden. / Bash and PowerShell verified the series receipt, active Single reviews and both order views (Current, zero writes). RAW-01's start evidence remains historically bound to PR #82.
+- [AEPS-Receipt](../../docs/aeps/receipts/2026-11-29-raw-01-archive.md): keine neue projektübergreifende Evidence / no new cross-project evidence.

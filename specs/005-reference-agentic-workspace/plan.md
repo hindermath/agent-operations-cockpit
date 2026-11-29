@@ -2,7 +2,7 @@
 
 **Datum / Date** 2026-11-28 · **Branch** `codex/raw-01-specify` · **Clarify-Revision / Clarify revision** `617d9efd7cdef61b1fb282333699c49a147700a0`
 
-**Grundlagen / Inputs** [Spezifikation / Specification](spec.md) · [Specify-Checkliste / Specify checklist](checklists/requirements.md) · [Aktiver Intake / Active intake](../../requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md) · [Ready-Einzelreview / Ready Single review](../../docs/reviews/raw-01-reference-agentic-workspace-2026-11-29-mstest.md) · [Konstitution / Constitution](../../.specify/memory/constitution.md)
+**Grundlagen / Inputs** [Spezifikation / Specification](spec.md) · [Specify-Checkliste / Specify checklist](checklists/requirements.md) · [Archivierter Intake / Archived intake](../../requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md) · [Ready-Einzelreview / Ready Single review](../../docs/reviews/raw-01-reference-agentic-workspace-2026-11-29-mstest.md) · [Konstitution / Constitution](../../.specify/memory/constitution.md)
 
 ## Zusammenfassung / Summary
 

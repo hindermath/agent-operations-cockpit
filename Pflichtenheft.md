@@ -35,9 +35,9 @@ AOC requirements programme. It does not yet contain a product specification.*
 
 | ID | Reihe / Series | Status |
 |---|---|---|
-| RAW-01 | [Reference Agentic Workspace](requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md) | Eligible |
+| RAW-01 | [Reference Agentic Workspace](requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md) | Completed |
 | RAW-02 | [Workspace Orchestrator](requirements/intakes/active/Lastenheft_RAW-02-Workspace-Orchestrator.md) | Blocked |
-| RAW-03 | [State Truthfulness](requirements/intakes/active/Lastenheft_RAW-03-State-Truthfulness.md) | Blocked |
+| RAW-03 | [State Truthfulness](requirements/intakes/active/Lastenheft_RAW-03-State-Truthfulness.md) | Eligible |
 | RAW-04 | [Presentation Fabric](requirements/intakes/active/Lastenheft_RAW-04-Presentation-Fabric.md) | Blocked |
 | RAW-05 | [Execution Nodes](requirements/intakes/active/Lastenheft_RAW-05-Execution-Nodes.md) | Pending |
 | RAW-06 | [CLI and Environment](requirements/intakes/active/Lastenheft_RAW-06-CLI-Environment-Orchestration.md) | Blocked |
@@ -53,9 +53,9 @@ AOC requirements programme. It does not yet contain a product specification.*
 
 Die abgeschlossene Phase‑2‑Feature-Serie enthält vier Features.
 META‑LH‑05 dokumentiert die Erstellung der ersten Lastenheft-Welle. Die
-neun RAW-Intakes sind für die neue Serie vorbereitet. RAW-01 ist der nächste
-ausgewählte Kandidat. / *The nine RAW intakes are prepared for the new series.
-RAW-01 is the selected next candidate.*
+neun RAW-Intakes bleiben in der Serie. RAW-01 ist abgeschlossen und archiviert;
+RAW-03 ist der nächste ausgewählte Kandidat. / *The nine RAW intakes remain in
+the series. RAW-01 is complete and archived; RAW-03 is the selected next candidate.*
 
 Vor RAW-01 müssen die neun Einzelreviews und Authoring-Receipts der
 RAW-Serie an ihren aktuellen Pfaden bestehen. Weitere Läufe benötigen

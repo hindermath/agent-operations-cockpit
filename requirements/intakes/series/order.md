@@ -44,13 +44,13 @@ python3 scripts/validate-aoc-raw-review-gate.py
 
 Die [geprüfte RAW-01-Spezifikation](../../../specs/005-reference-agentic-workspace/spec.md)
 und die [Specify-Checkliste](../../../specs/005-reference-agentic-workspace/checklists/requirements.md)
-dokumentieren den Specify-Stand. Die Tabelle unten zeigt die Zuordnung
-abgeschlossener Features. RAW-01 bleibt `Eligible`.
+dokumentieren den Specify-Stand. RAW-01 wurde mit PR #82 umgesetzt und ist
+archiviert. RAW-03 ist ausgewählt; das startet keinen Feature-Lauf.
 
 *The [reviewed RAW-01 specification](../../../specs/005-reference-agentic-workspace/spec.md)
 and [Specify checklist](../../../specs/005-reference-agentic-workspace/checklists/requirements.md)
-record the Specify stage. The table below maps completed features. RAW-01
-remains Eligible.*
+record the Specify stage. PR #82 implemented RAW-01 and the intake is archived.
+RAW-03 is selected; this does not start a feature run.*
 
 RAW-05 ist `Pending`. RAW-02 → RAW-05 ist nur bevorzugt.
 *RAW-05 is Pending. RAW-02 → RAW-05 is a preferred order only.*
@@ -64,8 +64,8 @@ Diese Tabelle wird aus dem kanonischen Series-Manifest und ausdruecklicher Featu
 
 | Position | Status | Lastenheft/Intake | Abhängigkeiten / Dependencies | Spec-Kit-Feature |
 |---:|---|---|---|---|
-| 1 | Eligible | [Lastenheft_RAW-01-Reference-Agentic-Workspace.md](../active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md) | — (Root / keine direkte Abhängigkeit) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
-| 2 | Blocked | [Lastenheft_RAW-03-State-Truthfulness.md](../active/Lastenheft_RAW-03-State-Truthfulness.md) | [Lastenheft_RAW-01-Reference-Agentic-Workspace.md](../active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md) → current (`HardCompletionGate`, binding: true) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
+| 1 | Completed | [Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md](../archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md) | — (Root / keine direkte Abhängigkeit) | [005-reference-agentic-workspace](../../../specs/005-reference-agentic-workspace/) |
+| 2 | Eligible | [Lastenheft_RAW-03-State-Truthfulness.md](../active/Lastenheft_RAW-03-State-Truthfulness.md) | [Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md](../archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md) → current (`HardCompletionGate`, binding: true) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
 | 3 | Blocked | [Lastenheft_RAW-02-Workspace-Orchestrator.md](../active/Lastenheft_RAW-02-Workspace-Orchestrator.md) | [Lastenheft_RAW-03-State-Truthfulness.md](../active/Lastenheft_RAW-03-State-Truthfulness.md) → current (`HardCompletionGate`, binding: true) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
 | 4 | Blocked | [Lastenheft_RAW-04-Presentation-Fabric.md](../active/Lastenheft_RAW-04-Presentation-Fabric.md) | [Lastenheft_RAW-03-State-Truthfulness.md](../active/Lastenheft_RAW-03-State-Truthfulness.md) → current (`HardCompletionGate`, binding: true) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
 | 5 | Pending | [Lastenheft_RAW-05-Execution-Nodes.md](../active/Lastenheft_RAW-05-Execution-Nodes.md) | [Lastenheft_RAW-02-Workspace-Orchestrator.md](../active/Lastenheft_RAW-02-Workspace-Orchestrator.md) → current (`PreferredSerialOrder`, binding: false) | — (kein Spec-Kit-Feature / no Spec Kit feature) |

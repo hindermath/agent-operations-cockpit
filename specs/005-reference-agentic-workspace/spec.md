@@ -6,7 +6,7 @@
 
 **Status** Entwurf nach Clarify / Draft after Clarify
 
-**Quelle / Input** [Aktiver RAW-01-Intake / Active RAW-01 intake](../../requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md) · [Ready-Einzelreview / Ready Single review](../../docs/reviews/raw-01-reference-agentic-workspace-2026-11-29-mstest.md)
+**Quelle / Input** [Archivierter RAW-01-Intake / Archived RAW-01 intake](../../requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md) · [Ready-Einzelreview / Ready Single review](../../docs/reviews/raw-01-reference-agentic-workspace-2026-11-29-mstest.md)
 
 ## Nutzungsszenarien und Prüfung / User scenarios and testing
 

@@ -1221,3 +1221,14 @@ Die Nachprüfung mit getrenntem Cache bestand bei gleichen Paketversionen.
 Der Befund bleibt AOC-spezifisch, ohne neuen Preset-Kandidaten. /
 *The follow-up passed with a separate cache and identical package versions.
 The observation remains specific to AOC and creates no preset candidate.*
+
+### RAW-01 Archivierung / RAW-01 archival
+
+Keine neue AEPS-Evidence zur Übernahme. Der manuelle Abschluss nutzt einen
+Git-gebundenen Lifecycle-Nachweis statt eines Autonomous-Run-Status.
+Das belegt den AOC-Einzelfall, keinen neuen projektübergreifenden Befund. /
+*No new AEPS evidence for adoption. The manual closeout uses Git-bound
+lifecycle evidence instead of an autonomous run state. This demonstrates the
+single AOC case, not a new cross-project finding.*
+
+[Archiv-Receipt / Archival receipt](receipts/2026-11-29-raw-01-archive.md)

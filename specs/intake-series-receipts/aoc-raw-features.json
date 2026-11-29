@@ -1,28 +1,28 @@
 {
   "schemaVersion": "1.0",
   "documentType": "IntakeSeriesReceipt",
-  "receiptId": "328fc9f8-6145-4bd3-a1e9-2ba1020fb0d8",
+  "receiptId": "4407a84e-d910-4415-92ed-aa3b28acaff0",
   "seriesId": "88f6c448-2a4f-4217-941b-7909d85d3b74",
   "generator": {
     "preset": "intake-sequencing-governance",
     "version": "0.2.14"
   },
-  "createdAt": "2026-11-29T14:14:13Z",
+  "createdAt": "2026-11-29T21:28:58Z",
   "operation": {
-    "operationId": "8cb132f5-ad47-4ee6-bb0f-bf6e5cea0dae",
+    "operationId": "ac04a7a8-f319-47a1-9859-63d3bb24a965",
     "type": "Update",
-    "authorityEvidence": "The user explicitly approved the local MSTest and MTP v2 contract update for RAW-01 and feature 005, the active RAW source and series bindings, and validation. Excludes META-LH-02 and its historical evidence, implementation, and delivery."
+    "authorityEvidence": "The user explicitly approved T033, byte-identical RAW-01 archival and Completed status, RAW-03 as Eligible, updated series evidence, and commit, push and PR creation. No merge or follow-up feature."
   },
   "status": "Ready",
   "manifest": {
     "path": "specs/intake-series/aoc-raw-features/manifest.json",
-    "normalizedSha256": "3007e5ff5e67ae251635fd330b357ebb3a7efb606a1137dbdbfe50e3ecd1b943"
+    "normalizedSha256": "585f256572ab4461ad62d9f0dfd4af183fd5fbb0d9a22cc39f5000d657b7b734"
   },
   "supersedes": {
-    "receiptPath": "specs/intake-series-archive/88f6c448-2a4f-4217-941b-7909d85d3b74/8cb132f5-ad47-4ee6-bb0f-bf6e5cea0dae/receipt.json",
-    "receiptNormalizedSha256": "f92b5cb8ce791b7ba5d4ba1aa765575fbd2ff2e8a0dc24e9b2b7c85dd758b8c7",
-    "manifestArchivePath": "specs/intake-series-archive/88f6c448-2a4f-4217-941b-7909d85d3b74/8cb132f5-ad47-4ee6-bb0f-bf6e5cea0dae/manifest.json",
-    "manifestArchiveSha256": "8eb74970eb2d63a02c8157d563d375aaca662bd5da799a6f603bfae9316698fc"
+    "receiptPath": "specs/intake-series-archive/88f6c448-2a4f-4217-941b-7909d85d3b74/ac04a7a8-f319-47a1-9859-63d3bb24a965/receipt.json",
+    "receiptNormalizedSha256": "515570f7be9e1da613e5a7293a040492849550b04fb1519055b4a263c26178ff",
+    "manifestArchivePath": "specs/intake-series-archive/88f6c448-2a4f-4217-941b-7909d85d3b74/ac04a7a8-f319-47a1-9859-63d3bb24a965/manifest.json",
+    "manifestArchiveSha256": "3007e5ff5e67ae251635fd330b357ebb3a7efb606a1137dbdbfe50e3ecd1b943"
   },
   "tombstone": {
     "path": "N/A",

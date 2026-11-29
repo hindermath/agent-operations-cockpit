@@ -4,7 +4,7 @@
 
 **Feature** [Spezifikation / Specification](../spec.md)
 
-**Prüfgrundlage / Review input** [Aktiver Intake / Active intake](../../../requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md) · [RAW-Gate](../../../specs/intake-series/aoc-raw-features/review-gate.json)
+**Prüfgrundlage / Review input** [Archivierter Intake / Archived intake](../../../requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md) · [RAW-Gate](../../../specs/intake-series/aoc-raw-features/review-gate.json)
 
 ## Inhalt / Content quality
 

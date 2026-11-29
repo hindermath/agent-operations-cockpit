@@ -812,6 +812,15 @@ function Get-SdhDisplayPosition {
 function Get-SdhFeatureCell {
     param([string]$Repo, [string]$ViewPath, [string]$IntakePath, [string]$Status, [object]$Manifest, [string]$ResolvedIntakePath = $IntakePath)
 
+    # Manually delivered RAW-01 uses Git-bound lifecycle evidence, not a simulated run state.
+    if ($Status -ceq 'Completed' -and $null -ne $Manifest -and
+        'seriesId' -cin @($Manifest.PSObject.Properties.Name) -and $Manifest.seriesId -ceq '88f6c448-2a4f-4217-941b-7909d85d3b74' -and
+        $IntakePath -ceq 'requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md') {
+        & python3 (Join-Path $Repo 'scripts/validate-aoc-raw-review-gate.py') --archive-only | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'LIE008: RAW-01 manual completion proof failed.' }
+        return Get-SdhMarkdownLink -Repo $Repo -ViewPath $ViewPath -TargetPath 'specs/005-reference-agentic-workspace' -ExpectedType Directory
+    }
+
     $candidates = [System.Collections.Generic.List[string]]::new()
     $verifiedFeature = ''
     $specsRoot = Join-Path $Repo 'specs'
@@ -1058,6 +1067,13 @@ function Get-SdhLinkedIntakeInputPaths {
     }
     foreach ($target in @($manifest.orderedTargets)) {
         $resolvedTarget = Resolve-SdhLinkedIntakePath -Repo $Repo -LogicalPath ([string]$target.path)
+        if ($ManifestPath -ceq 'specs/intake-series/aoc-raw-features/manifest.json' -and
+            $resolvedTarget -ceq 'requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md') {
+            foreach ($manualProof in @('specs/005-reference-agentic-workspace/intake-lifecycle.json',
+                    'specs/intake-series/aoc-raw-features/review-gate.json', 'scripts/validate-aoc-raw-review-gate.py')) {
+                $null = $paths.Add($manualProof)
+            }
+        }
         $archiveMatch = [regex]::Match([IO.Path]::GetFileName($resolvedTarget), '\.([0-9]{3}-[^/]+)\.md$')
         if ($archiveMatch.Success) {
             $statePath = "specs/$($archiveMatch.Groups[1].Value)/autonomous-run-state.json"

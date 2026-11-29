@@ -4,7 +4,7 @@
 
 **Erstellt / Created** 2026-11-28 · **Dokumentationsauswirkung / Documentation impact** `UpdateRequired`
 
-**Grundlagen / Inputs** [Spezifikation / Specification](../spec.md) · [Plan](../plan.md) · [Datenmodell / Data model](../data-model.md) · [CLI-Vertrag / CLI contract](../contracts/cli.md) · [Intake](../../../requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md)
+**Grundlagen / Inputs** [Spezifikation / Specification](../spec.md) · [Plan](../plan.md) · [Datenmodell / Data model](../data-model.md) · [CLI-Vertrag / CLI contract](../contracts/cli.md) · [Intake](../../../requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md)
 
 DE: Hake einen Punkt ab, wenn die angegebenen Dokumentstellen eine eindeutige und übereinstimmende Antwort geben. Halte eine kurze Fundstelle oder die offene Frage am Prüfpunkt fest. Die Prüfliste bewertet die Vertragsdokumentation.
 

@@ -80,7 +80,7 @@ runs, as well as product code, remain out of scope until separately approved.*
 ### Feature-Serie und Folgearbeit / Feature series and follow-up
 
 Die abgeschlossene Phase-2-Serie und der Authoring-Meilenstein bleiben
-historisch belegt. RAW-01 ist der ausgewählte nächste Intake. Die
+historisch belegt. RAW-01 ist abgeschlossen; RAW-03 ist der ausgewählte nächste Intake. Die
 `requirements/intakes/series/order.md` beschreibt die neun Mitglieder,
 Abhängigkeiten und Nachweise der RAW-Feature-Serie.
 

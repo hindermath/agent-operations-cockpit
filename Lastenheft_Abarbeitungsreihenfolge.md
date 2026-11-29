@@ -17,7 +17,7 @@ Authoring und Backlog. Die Tabelle unten zeigt die abgeschlossene Feature-Serie.
 [`Pflichtenheft.md`](Pflichtenheft.md) indexes features, authoring and backlog.
 The table below lists the completed feature series.*
 
-RAW-01 ist der einzige ausgewählte Kandidat der neuen RAW-Serie. / *RAW-01 is the sole selected candidate of the new RAW series.*
+RAW-01 ist abgeschlossen; RAW-03 ist der einzige ausgewählte Kandidat. / *RAW-01 is complete; RAW-03 is the sole selected candidate.*
 
 Vor RAW-01 müssen die neun Einzelreviews und Authoring-Receipts der
 RAW-Serie an ihren aktuellen Pfaden bestehen. Weitere Läufe benötigen
@@ -38,8 +38,8 @@ Diese Tabelle wird aus dem kanonischen Series-Manifest und ausdruecklicher Featu
 
 | Position | Status | Lastenheft/Intake | Abhängigkeiten / Dependencies | Spec-Kit-Feature |
 |---:|---|---|---|---|
-| 1 | Eligible | [Lastenheft_RAW-01-Reference-Agentic-Workspace.md](requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md) | — (Root / keine direkte Abhängigkeit) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
-| 2 | Blocked | [Lastenheft_RAW-03-State-Truthfulness.md](requirements/intakes/active/Lastenheft_RAW-03-State-Truthfulness.md) | [Lastenheft_RAW-01-Reference-Agentic-Workspace.md](requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md) → current (`HardCompletionGate`, binding: true) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
+| 1 | Completed | [Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md](requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md) | — (Root / keine direkte Abhängigkeit) | [005-reference-agentic-workspace](specs/005-reference-agentic-workspace/) |
+| 2 | Eligible | [Lastenheft_RAW-03-State-Truthfulness.md](requirements/intakes/active/Lastenheft_RAW-03-State-Truthfulness.md) | [Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md](requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md) → current (`HardCompletionGate`, binding: true) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
 | 3 | Blocked | [Lastenheft_RAW-02-Workspace-Orchestrator.md](requirements/intakes/active/Lastenheft_RAW-02-Workspace-Orchestrator.md) | [Lastenheft_RAW-03-State-Truthfulness.md](requirements/intakes/active/Lastenheft_RAW-03-State-Truthfulness.md) → current (`HardCompletionGate`, binding: true) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
 | 4 | Blocked | [Lastenheft_RAW-04-Presentation-Fabric.md](requirements/intakes/active/Lastenheft_RAW-04-Presentation-Fabric.md) | [Lastenheft_RAW-03-State-Truthfulness.md](requirements/intakes/active/Lastenheft_RAW-03-State-Truthfulness.md) → current (`HardCompletionGate`, binding: true) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
 | 5 | Pending | [Lastenheft_RAW-05-Execution-Nodes.md](requirements/intakes/active/Lastenheft_RAW-05-Execution-Nodes.md) | [Lastenheft_RAW-02-Workspace-Orchestrator.md](requirements/intakes/active/Lastenheft_RAW-02-Workspace-Orchestrator.md) → current (`PreferredSerialOrder`, binding: false) | — (kein Spec-Kit-Feature / no Spec Kit feature) |

@@ -43,7 +43,7 @@ gate confirms the rules, not their later implementation. Package evidence
 separate checks.
 
 - [Projektkonstitution / Project constitution](../../constitution.md)
-- [RAW-01-Intake / RAW-01 intake](../../requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md)
+- [RAW-01-Intake / RAW-01 intake](../../requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md)
 - [Installiertes Preset-Register / Installed preset registry](../../.specify/presets/.registry)
 - [Feature-Plan / Feature plan](../../specs/005-reference-agentic-workspace/plan.md)
 
