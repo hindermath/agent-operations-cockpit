@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RAW-01 CLI fatal error",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "INVALID_REQUEST",
+        "NO_AUTHORISED_ROOT",
+        "SNAPSHOT_FAILURE",
+        "OUTPUT_FAILURE"
+      ]
+    },
+    "message": {
+      "$ref": "#/$defs/message"
+    },
+    "causes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "const": "ROOT_ID_CONFLICT"
+      }
+    }
+  },
+  "required": [
+    "code",
+    "message"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "message": {
+      "type": "object",
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "de",
+        "en"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "dependentSchemas": {
+    "causes": {
+      "properties": {
+        "code": {
+          "const": "NO_AUTHORISED_ROOT"
+        }
+      }
+    }
+  }
+}

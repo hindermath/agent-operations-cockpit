@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WorkspaceSnapshot 1.0",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "source": {
+      "const": "LocalDiscovery"
+    },
+    "nodeId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{7}Z(?![\\s\\S])"
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/repositoryObservation"
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/toolObservation"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "source",
+    "nodeId",
+    "capturedAt",
+    "repositories",
+    "tools",
+    "errors"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repositoryObservation": {
+      "type": "object",
+      "properties": {
+        "repositoryId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "workingCopyId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "rootId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "branch": {
+          "$ref": "#/$defs/branch"
+        },
+        "head": {
+          "$ref": "#/$defs/head"
+        },
+        "workingTree": {
+          "type": "string",
+          "enum": [
+            "Clean",
+            "Dirty",
+            "Unknown",
+            "Unavailable"
+          ]
+        }
+      },
+      "required": [
+        "repositoryId",
+        "workingCopyId",
+        "rootId",
+        "branch",
+        "head",
+        "workingTree"
+      ],
+      "additionalProperties": false
+    },
+    "branch": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "Named"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "state",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": [
+                "Detached",
+                "Unknown",
+                "Unavailable"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "head": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "Commit"
+            },
+            "oid": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "state",
+            "oid"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": [
+                "Unborn",
+                "Unknown",
+                "Unavailable"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "toolObservation": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "$ref": "#/$defs/identifier"
+        },
+        "availability": {
+          "type": "string",
+          "enum": [
+            "Available",
+            "Unavailable",
+            "Unknown"
+          ]
+        }
+      },
+      "required": [
+        "tool",
+        "availability"
+      ],
+      "additionalProperties": false
+    },
+    "observationRef": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "WorkingCopy",
+            "Tool"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "diagnostic": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "ROOT_ID_CONFLICT",
+            "ROOT_UNAVAILABLE",
+            "ROOT_REFERENCE_INVALID",
+            "WORKING_COPY_ID_CONFLICT",
+            "ACCESS_DENIED",
+            "GIT_METADATA_UNAVAILABLE",
+            "GIT_STATE_CHANGED",
+            "GIT_FACT_UNPROVEN",
+            "TOOL_NOT_FOUND",
+            "TOOL_CHECK_UNPROVEN",
+            "ENTRY_INVALID",
+            "UNSAFE_VALUE"
+          ]
+        },
+        "message": {
+          "$ref": "#/$defs/message"
+        },
+        "observation": {
+          "$ref": "#/$defs/observationRef"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "de",
+        "en"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

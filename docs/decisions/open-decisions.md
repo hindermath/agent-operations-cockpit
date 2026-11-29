@@ -4,7 +4,6 @@
 
 | ID | Reihe / Series | Entscheidung / Decision | Blockiert / Blocks | Frühester Entscheidungszeitpunkt / Earliest point |
 |---|---|---|---|---|
-| DEC-T02 | RAW-01 | Solution- und Projektzuschnitt; das Testframework ist bereits durch IAD103 bestätigt. / Solution and project layout; the test framework is already confirmed by IAD103. | Produkt-Scaffold / product scaffold | vor erstem Scaffold / before the first scaffold |
 | DEC-T04 | RAW-04 | TUI/UI-Framework, Responsiveness und Lokalisierungsformat / TUI/UI framework, responsiveness, and localisation format | Presentation Plan | nach Console/JSON Contract / after the console/JSON contract |
 | DEC-T06 | RAW-05 | Node Attestation und Timeout Policy / node attestation and timeout policy | Node Implementation | nach RAW-05 Research / after RAW-05 research |
 
@@ -12,9 +11,9 @@
 
 | ID | Reihe / Series | Status | Nachweis und Supersession / Evidence and supersession |
 |---|---|---|---|
-| IAD101 | RAW-01 | Answered | `net10.0` ist als plattformneutraler TFM bestätigt und ersetzt den TFM-Anteil von DEC-T01. / `net10.0` is confirmed as the platform-neutral TFM and supersedes the TFM part of DEC-T01. |
+| IAD101 | RAW-01 | Answered | Der [aktive RAW-01-Intake](../../requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md) bestätigt plattformneutrales `net11.0` und C# 15. IAD101 ersetzt den TFM-Anteil von DEC-T01. / The active RAW-01 intake confirms platform-neutral `net11.0` and C# 15. IAD101 supersedes the target framework portion of DEC-T01. |
 | IAD102 | RAW-01 | Answered | `WorkspaceSnapshot` ist als versioniertes JSON plus JSON Schema bestätigt. / `WorkspaceSnapshot` is confirmed as versioned JSON plus JSON Schema. |
-| IAD103 | RAW-01 | Answered | xUnit.net v3 mit Microsoft Testing Platform v2 ist bestätigt; DEC-T02 bleibt nur für Solution-/Projektzuschnitt offen. / xUnit.net v3 with Microsoft Testing Platform v2 is confirmed; DEC-T02 remains open only for solution/project layout. |
+| IAD103 | RAW-01 | Answered | xUnit.net v3 mit Microsoft Testing Platform v2 ist bestätigt. Der Projektzuschnitt ist separat in DEC-T02 dokumentiert. / xUnit.net v3 with Microsoft Testing Platform v2 is confirmed. DEC-T02 records the project layout separately. |
 | IAD201 | RAW-02 | Answered | RAW-02 besitzt den transportneutralen IPC-/Prozessvertrag; konkrete Process API und Transport bleiben bei RAW-06. / RAW-02 owns the transport-neutral IPC/process contract; concrete process API and transport remain with RAW-06. |
 | IAD202 | RAW-02 | Answered | Nur bestätigte Fokus-/Routingauswahl mit Schemaversion darf persistieren; Laufzeitkontext bleibt flüchtig. / Only confirmed focus/routing choices with schema version may persist; runtime context remains volatile. |
 | IAD203 | RAW-02 | Answered | Queue-Reihenfolge, Idempotenz, Deduplizierung, Retry und Abbruch sind bestätigt; nicht-idempotente Aktionen werden nicht automatisch wiederholt. / Queue order, idempotency, deduplication, retry, and cancellation are confirmed; non-idempotent actions are not replayed automatically. |
@@ -36,6 +35,7 @@
 | IAD902 | RAW-09 | Answered | Ziel ist zuerst `hindermath/home-baseline`; `github/spec-kit` ist nur bei nachgewiesener Community-Allgemeingültigkeit und innerhalb der vorgeschriebenen seriellen Einzelwarteschlange zulässig. / The first target is `hindermath/home-baseline`; `github/spec-kit` is permitted only for proven community-general applicability and the required serial single-item queue. |
 | AUTH-RAW09-PROMOTION | RAW-09 | Answered | Es gibt keine dauerhafte Promotion Authority und keinen automatischen oder administrativen Bypass. Jedes Proposal benötigt eine neue aktuelle menschliche Promotion-Freigabe; ohne sie bleibt es `Deferred`. / There is no standing promotion authority and no automatic or administrative bypass. Every proposal needs a new current human promotion approval; without it, the proposal remains Deferred. |
 | DEC-T01 | RAW-01 | Superseded | Der frühere TFM-Anteil ist durch IAD101 ersetzt; kein offener Rest verbleibt. / The former TFM part is superseded by IAD101; no open remainder remains. |
+| DEC-T02 | RAW-01 | Answered | Am 2026-11-29 vom Produktverantwortlichen freigegeben. `AgentOperationsCockpit.slnx` enthält Core, CLI und Tests. CLI referenziert Core, Tests dürfen beide referenzieren. Maintenance bleibt separat. / Approved by the product owner on 2026-11-29. The solution contains Core, CLI and tests. CLI references Core, tests may reference both, and Maintenance stays separate. [Freigabenachweis / Decision receipt](dec-t02-receipt.md) |
 | DEC-T03 | RAW-03 | Superseded | IAD301–IAD303 ersetzen Zeit-, Freshness- und Confidence-Anteil vollständig; kein offener Rest verbleibt. / IAD301-IAD303 fully supersede the time, freshness, and confidence parts; no open remainder remains. |
 | DEC-T05 | RAW-08 | Superseded | IAD801–IAD803 ersetzen Persistenz-, Signatur-/Attestation- und Retention-Anteil vollständig; kein offener Rest verbleibt. / IAD801-IAD803 fully supersede persistence, signature or attestation, and retention; no open remainder remains. |
 
