@@ -436,7 +436,7 @@ bash scripts/update-spec-kit.sh --dry-run  # falls angeboten / when supported
 ### `scripts/validate-aoc-raw-review-gate.py`
 
 - **Rolle / Role:** oeffentliches Kommando / public command
-- **Kurzbeschreibung / Summary:** Siehe Quelltext und Hilfe. / See source and help.
+- **Kurzbeschreibung / Summary:** Bind the archived intake and historical reviews to the implementation merge.
 - **Voraussetzungen / Prerequisites:** passende Shell; weitere Anforderungen stehen in `--help` oder `Get-Help`.
 - **Nebenwirkungen / Side effects:** zuerst Check-, Dry-Run- oder WhatIf-Modus verwenden, sofern angeboten.
 
