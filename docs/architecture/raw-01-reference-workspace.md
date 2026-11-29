@@ -37,13 +37,13 @@ volume. Windows uses relative NT handles, rejects reparse points and checks
 volume and file ID. Before reading bytes, check file type, size and link
 count. The read interfaces have no write or process operation.
 
-DE: Die native Abnahme der Betriebssystemschnittstellen auf Linux und
-Windows ist offen. Die CLI ist kein atomarer Snapshot und kein vollständiger
+DE: Die Betriebssystemschnittstellen bestanden die definierten Fälle
+auf macOS, Linux und Windows. Die CLI ist kein atomarer Snapshot und kein vollständiger
 Ersatz für Git-Status. Gepackte Git-Objekte, alternative Objektquellen,
 abweichende Indexformate und unbelegte Ignore-Regeln können `Unknown`
 ergeben. Die konkrete Beweisgrenze steht im [Prüfnachweis](../../specs/005-reference-agentic-workspace/verification.md).
 
-EN: Native acceptance of the Linux and Windows interfaces is pending.
+EN: The interfaces passed the defined cases on macOS, Linux and Windows.
 The CLI is neither atomic nor a complete substitute for Git status. Packed
 Git objects, alternative object sources, other index formats and unproven
 ignore rules can yield `Unknown`. See the

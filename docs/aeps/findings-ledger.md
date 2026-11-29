@@ -1205,6 +1205,18 @@ are assessed separately. No maturity change or handoff.
 
 [AEPS-Receipt zur lokalen Umsetzung / Local implementation AEPS receipt](receipts/2026-11-29-raw-01-local-implementation.md)
 
+### RAW-01 native Abnahme / RAW-01 native acceptance
+
+Zusätzliche Evidence zu `AEPS-FIND-AOC-006`, `009` und `010`:
+identische Nutzlasten auf drei nativen Plattformen und ein getrennt
+belegter VoiceOver-Test. CRLF änderte zunächst den Bytedigest der
+Entscheidungsdatei ohne fachliche Drift. Kein neuer Reifegrad und keine
+Promotion. / Additional evidence: identical payloads on three native
+platforms and independent VoiceOver confirmation; CRLF changed the raw
+decision digest without changing the decision. No maturity change or promotion.
+
+[Abnahmereceipt / Acceptance receipt](receipts/2026-11-29-raw-01-native-acceptance.md)
+
 Die Nachprüfung mit getrenntem Cache bestand bei gleichen Paketversionen.
 Der Befund bleibt AOC-spezifisch, ohne neuen Preset-Kandidaten. /
 *The follow-up passed with a separate cache and identical package versions.

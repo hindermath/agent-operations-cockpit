@@ -1,14 +1,17 @@
 # RAW-01 · Lokaler Prüfnachweis / Local verification record
 
-**Stand / Date:** 2026-11-29 · **Zustand / State:** Lokal geprüft, Abnahme offen /
-locally verified, acceptance pending.
+**Stand / Date:** 2026-11-29 · **Zustand / State:** T028, T030 und T032
+abgenommen; Lieferung folgt nach grünen Pflichtchecks. / T028, T030 and
+T032 verified; delivery follows only after required checks pass.
 
 **Git-Basis / Git base:** `288572ba2a18569ffb11b87846a026a8c414b136`.
-Es gibt keine neue Endrevision: geprüft wurde der lokale, nicht
-committete Arbeitsstand. / No new end revision exists; tests used the
-uncommitted workspace.
+Der lokale Vorlauf bleibt als [historischer Nachweis](phase-results/local-verification-2026-11-29.md)
+erhalten. Die [native Abnahme](phase-results/native-acceptance.md) bindet
+die drei Produktjobs an Revision `c8555344b11999f03386166389a8d3328b184d62`.
+/ The historical record preserves the local run. Native acceptance binds
+the three product jobs to the stated revision.
 
-## Gebundene Prüfungen / Bound checks
+## Lokaler Vorlauf und native Abnahme / Local preliminary run and native acceptance
 
 | Prüfung / Check | Lokales Ergebnis und Grenze / Local result and boundary |
 | --- | --- |
@@ -18,7 +21,7 @@ uncommitted workspace.
 | Zugriff und Seiteneffekte / Access and side effects | `ReadBoundaryTests`: 0 Metadaten-Bytezugriffe im Ablehnungsfall. `WorkspaceReferenceFlowTests`: 18 erlaubte Metadaten-Bytezugriffe über zwei Läufe, drei gelistete Kopien pro Lauf; Fixture-Inventar-Hash unverändert. Werkzeug-Canary nicht ausgelöst. Kein Schreib- oder Startport im Produkt. Kein unabhängiger OS-Zähler für alle Schreib-/Startversuche. / Negative boundary cases saw zero metadata byte reads. Two reference captures used 18 permitted metadata reads for three listed copies each; fixture inventory digest unchanged. Tool canary not triggered. No product write or launch port; no independent OS-level attempt counts. |
 | Dokumentation / Documentation | `bash scripts/validate-documentation-impact.sh --evidence specs/005-reference-agentic-workspace/contracts/documentation-impact.json`: Exit 0, genau 1 Entscheidung / exactly one decision. |
 | Intake und Hygiene / Intake and hygiene | `python3 scripts/validate-aoc-raw-review-gate.py`: neun aktuelle Receipts und Ready-Single-Reviews in Bash und PowerShell; RAW-01 weiterhin allein Eligible. `git diff --check` und Gitleaks über die geänderten und neuen, nicht ignorierten Dateien: Exit 0. / Nine current receipts and Ready Single reviews in Bash and PowerShell; RAW-01 remains the sole eligible intake. Whitespace check and Gitleaks on changed and new nonignored files passed. |
-| Native Linux und Windows / Native Linux and Windows | **NotRun**. Nur die Produktmatrix in [Public Readiness](../../.github/workflows/public-readiness.yml) vorbereitet und YAML sowie Solution-Erkennung lokal geprüft; kein Remote-Lauf ausgelöst. / Prepared product jobs, checked YAML and solution discovery locally; no remote run triggered. |
+| Native macOS, Linux und Windows / Native macOS, Linux and Windows | **Pass (T030)**. [Native Produktmatrix](phase-results/native-acceptance.md): je 34/34 Tests, gleicher kanonischer SHA-256, 0 versuchte Schreiböffnungen und 0 Bytezugriffe auf verworfene Ziele. / Each platform passed 34/34 tests with the same canonical digest, zero attempted writable opens and zero byte reads from denied targets. |
 | Assistenztechnik / Assistive technology | **Pass (T028)**: Thorsten las mit VoiceOver in Terminal.app unter macOS bis `Exit-Code: 0`; Zustand `Named` und Name `Detached` waren getrennt verständlich; DE/EN-Meldungen ebenfalls. [Beobachtung und Kriterien](../../docs/accessibility/raw-01-console.md). / Tested Terminal.app with VoiceOver through exit 0. The Git name/state distinction and German/English diagnostics were understandable. |
 
 SHA-256-Bindungen / SHA-256 bindings:
@@ -43,12 +46,12 @@ SHA-256-Bindungen / SHA-256 bindings:
 | Bezug / Reference | Beleg und Restpunkt / Evidence and remaining work |
 | --- | --- |
 | FR-001, FR-002, AC-001, SC-001 | `DiscoveryRequestTests` und `WorkspaceReferenceFlowTests`: drei Kopien, Duplikat, Umordnung, zwei Werkzeuge, unlistete Kopie. `GitMetadataTests`: fünf Clean-/Dirty-Fälle; Named, Detached, Unborn, Unknown getrennt. / Three copies, duplicate, reordering, two tools and excluded fourth copy; five Clean/Dirty cases and distinct Git states. |
-| FR-003, FR-007, AC-007, SC-005 | `ReadBoundaryTests`, `GitMetadataTests`, `DiscoveryFailureTests`: keine Bytezugriffe am abgewiesenen Ziel, zugelassene zweite Wurzel, Pfadwechsel, kein privater Marker in der Ausgabe. Mindestens OS-Nachweis der noch ungetesteten nativen Adapter offen. / Denied byte reads, approved second root, retargeting and no private marker in output. The remaining native adapters still need OS evidence. |
+| FR-003, FR-007, AC-007, SC-005 | `ReadBoundaryTests`, `GitMetadataTests`, `DiscoveryFailureTests` und die [native Messung](phase-results/native-acceptance.md) belegen zweite Wurzel, Pfadwechsel, Datenminimierung und die Grenzen für Öffnungsversuche auf drei Plattformen. / Native checks prove approved second-root access, retargeting protection, minimisation and open boundaries across three platforms. |
 | FR-004, AC-003, SC-003 | `SnapshotProjectionTests` und feste Testuhr: gleicher Arbeitskopiebezug, verschiedene Node-Kennungen; Erfassungsbeginn UTC. / Fixed clock demonstrates capture start in UTC and shared-copy attribution to distinct nodes. |
 | FR-005, AC-002, SC-002 | `DiscoveryFailureTests`, `CliFailureTests`, `SnapshotConsumerContractTests`: Teilfehler, fehlende Quelle, Branch-/HEAD-Wechsel, Wurzelkonflikt, Alter und Schemaversion. / Partial and fatal failures, source absence, revision change, root conflicts, stale and unsupported versions. |
 | FR-006, AC-005, SC-004 | `SnapshotProjectionTests` prüfen kanonische Bytes, den gültigen Modellzustand und die verwendeten Schema-Aussagen; CLI-Test prüft Stream- und Formatparität. / Canonical bytes, semantic checks, versioned schema assertions and CLI stream/format parity. |
-| FR-008, AC-008, SC-006 | DE/EN und farbfreie Textreihenfolge auf macOS samt VoiceOver geprüft. Native Linux-/Windows-Matrix steht noch aus. / German/English and colour-independent order verified on macOS, including VoiceOver; the remaining native platforms are pending. |
-| AC-004, AC-006, AC-009 | `net11.0`, C# 15, MTP und [T004-Paketnachweis](../../docs/security/supply-chain-evidence.md); AC-006 insgesamt bis zu den übrigen nativen Läufen offen. / SDK/language/runner and dependency evidence; AC-006 overall awaits the remaining native runs. |
+| FR-008, AC-008, SC-006 | DE/EN und farbfreie Textreihenfolge in Terminal.app samt VoiceOver geprüft. Status und Fehlerfälle bestehen auf allen drei nativen Plattformen. / Text order and German/English verified with VoiceOver in Terminal.app, with matching statuses and error cases across three native platforms. |
+| AC-004, AC-006, AC-009 | `net11.0`, C# 15, MTP auf drei Plattformen und [T004-Paketnachweis](../../docs/security/supply-chain-evidence.md). / SDK/language and runner on three platforms, with the dependency evidence from T004. |
 
 ## Preset- und Querschnittsmatrix / Preset and cross-cutting matrix
 
@@ -63,8 +66,8 @@ qualified operators own legal questions. N/A means Not Assessed, not passed.
 
 | Prüfpunkt / Checkpoint | Anwendbar / Applies | Umsetzung / Implementation | Grund, Evidence, Risiko und Folgeschritt / Rationale, evidence, residual risk and follow-up |
 | --- | --- | --- | --- |
-| Security, architecture, iSAQB, secure development | Applicable | Partly Fulfilled | [Sicherheit](../../docs/security/raw-01-reference-workspace.md), [STRIDE](../../docs/security/raw-01-threat-model.md) und [ADR](../../docs/architecture/raw-01-reference-workspace.md); native Adapter noch nicht qualifiziert, bei T030 prüfen. / Security evidence, STRIDE and ADR; verify remaining adapters at T030. |
-| Accessibility, Cross-Platform | Applicable | Partly Fulfilled | Text und macOS geprüft; siehe oben. Assistenztechnik und native Läufe vor Abnahme. / Text and macOS verified; run assistive technology and remaining native checks before acceptance. |
+| Security, architecture, iSAQB, secure development | Applicable | Fulfilled | [Sicherheit](../../docs/security/raw-01-reference-workspace.md), [STRIDE](../../docs/security/raw-01-threat-model.md), [ADR](../../docs/architecture/raw-01-reference-workspace.md), T030. Außerhalb der geprüften Formate bleibt `Unknown`; Änderungen an Adapter oder Schnittstelle erneut prüfen. / Security evidence, STRIDE, ADR and T030. Unknown remains for unproven formats; recheck adapter or interface changes. |
+| Accessibility, Cross-Platform | Applicable | Fulfilled | T028 (Terminal.app/VoiceOver), T030 (drei native Jobs). Keine Aussage für weitere Terminal- oder Assistenzsoftware; bei Änderung der Ausgabe erneut prüfen. / T028 and T030; no claim for other terminals or assistive technology. Reassess projection changes. |
 | SBOM, VEX, SLSA | N/A | Not Assessed | [Lieferkette](../../docs/security/supply-chain-evidence.md): kein distributierbares Artefakt. Bei Release oder Paketbefund SBOM, Provenance und VEX neu bewerten. / No distributable artefact. Reassess on release or a dependency finding. |
 | ASVS, AI-SBOM, Zero Trust, BSI C3A/C5 | N/A | Not Assessed | Keine Web-, KI-Laufzeit-, Netz- oder Cloud-Fläche. Bei neuer Schnittstelle oder KI-Komponente neu bewerten. / No web, AI runtime, network or cloud surface. Reassess when adding one. |
 | SAMM, OpenSSF Scorecard | N/A | Not Assessed | Keine Organisations- oder Repository-Reifeprüfung in diesem Lauf. Bei entsprechender Freigabe dem zuständigen Owner vorlegen. / No organisational or repository maturity review in this run. Refer to its owner if commissioned. |
@@ -76,9 +79,14 @@ qualified operators own legal questions. N/A means Not Assessed, not passed.
 
 ## Abnahmegrenzen / Acceptance limits
 
-T028 ist belegt. T030 und T032 sind offen. T033 erfordert vollständigen Merge
-und separate Archivierungsfreigabe. Kein Commit, Push, PR, Merge, Bypass,
-Folgefeature oder Änderung an historischen META-LH-02-Nachweisen in diesem Lauf.
-/ T028 is evidenced. T030 and T032 remain open. T033 requires a full merge and
-separate archive authority. No commit, push, PR, merge, bypass, next feature or
-change to historical META-LH-02 evidence in this run.
+DE: T032 verknüpft oben die Anforderungen, Abnahmekriterien und Preset-Prüfpunkte
+mit ausgeführten Prüfungen und benannten Grenzen. Technische Abnahme ist keine
+Lieferung: [PR #82](https://github.com/hindermath/agent-operations-cockpit/pull/82)
+benötigt alle Pflichtchecks auf der endgültigen Revision. T033 bleibt trotz
+Lieferauftrag offen, bis der Intake separat zur Archivierung freigegeben wird.
+Kein Folgefeature und keine Änderung an historischen META-LH-02-Nachweisen.
+
+EN: T032 maps requirements, acceptance criteria and preset checkpoints to
+executed tests and stated limits above. Technical acceptance is not delivery:
+PR #82 requires green checks on its final revision. T033 remains open until
+separate archive approval. No next feature or change to historical META-LH-02.
