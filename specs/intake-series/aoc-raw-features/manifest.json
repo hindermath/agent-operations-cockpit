@@ -7,16 +7,16 @@
   "status": "Ready",
   "orderedTargets": [
     {
-      "path": "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md",
+      "path": "requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md",
       "role": "Primary",
       "normalizedSha256": "027f226cf7fb63f3ac5fcc2f089ada4339452274932f270854c3d7e904098554",
-      "status": "Eligible"
+      "status": "Completed"
     },
     {
       "path": "requirements/intakes/active/Lastenheft_RAW-03-State-Truthfulness.md",
       "role": "OrderedMember",
       "normalizedSha256": "6006935534209c25a8c3739f40e918c9a8b13e071e3bdb2a745f61c42ce07b22",
-      "status": "Blocked"
+      "status": "Eligible"
     },
     {
       "path": "requirements/intakes/active/Lastenheft_RAW-02-Workspace-Orchestrator.md",
@@ -62,11 +62,11 @@
     }
   ],
   "roots": [
-    "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md"
+    "requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md"
   ],
   "dependencies": [
     {
-      "from": "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md",
+      "from": "requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md",
       "to": "requirements/intakes/active/Lastenheft_RAW-03-State-Truthfulness.md",
       "kind": "HardCompletionGate",
       "binding": true
@@ -123,6 +123,7 @@
   "evidencePaths": [
     "specs/intake-series/aoc-phase-2/operation.json",
     "requirements/intakes/history/Lastenheft_META-LH-05-Erste-Welle.md",
-    "requirements/intakes/series/order.md"
+    "requirements/intakes/series/order.md",
+    "specs/005-reference-agentic-workspace/intake-lifecycle.json"
   ]
 }

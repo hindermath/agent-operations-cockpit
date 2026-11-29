@@ -73,18 +73,18 @@ EN: Independently check faulty sources, conflicting IDs and prepared snapshot va
 - [X] T031 Vervollständige den öffentlichen Einstieg und geprüfte Beispiele in `README.md` und `specs/005-reference-agentic-workspace/quickstart.md`. Erfasse `UpdateRequired`, Zielgruppe, Quellen, Owner, Sprachpaar, Beispielnachweise, Verteilung und Wiedervorlage in `specs/005-reference-agentic-workspace/contracts/documentation-impact.json`. Prüfe mit `scripts/validate-documentation-impact.sh`. / Complete public navigation and verified examples. Record and validate documentation impact, audience, sources, owner, bilingual coverage, example proof, distribution and reassessment.
 - [X] T032 Gleiche FR-001–008, SC-001–006 und AC-001–009 mit ausgeführten Prüfungen und verbleibenden Grenzen in `specs/005-reference-agentic-workspace/verification.md` ab. Prüfe die vollständigen Preset-Nachweisfelder aus T029 und verlinke die Fachnachweise. Erfasse den lokalen Abschluss und die AEPS-Bewertung in `specs/005-reference-agentic-workspace/engineering-retrospective.md`. / Map requirements and acceptance criteria to executed checks. Verify the T029 preset fields and link supporting evidence. Record local closeout and the AEPS assessment in the feature retrospective.
 
-- [ ] T033 Benenne nach vollständigem Merge der RAW-01-Implementierung und eigener Archivierungsfreigabe `requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md` mit `scripts/rename-lastenheft.sh` oder `scripts/rename-lastenheft.ps1` um. Prüfe Zielpfad und Feature-Kennung vor dem Skriptlauf und dokumentiere Archivpfad, Merge-Revision und Archivierungscommit in `specs/005-reference-agentic-workspace/engineering-retrospective.md`. Bis dahin bleibt T033 beim lokalen Umsetzungsabschluss offen. / After the full implementation merge and separate archival authorisation, rename the active RAW-01 intake with the existing script. Verify the destination and feature identifier before running it. Record the archive path, merge revision and archival commit in the retrospective. Until then T033 stays open at local implementation closeout.
+- [X] T033 Archiviere den RAW-01-Intake nach vollständigem Implementierungsmerge und gesonderter Freigabe. Das bestehende Skript hat den Feature-Stempel `005-reference-agentic-workspace` gesetzt (`674c9d449f2b459865f02d334edfa26056ff8d96`); die Datei liegt bytegleich in der konfigurierten Archivsammlung. RAW-01 ist `Completed`, RAW-03 ist `Eligible`. / Archive RAW-01 after the implementation merge and separate authorisation. The existing script stamped the feature identifier; the configured archive preserves the original bytes. RAW-01 is Completed; RAW-03 is Eligible. [Lifecycle](intake-lifecycle.json) · [Abschlussnachweis / Closeout](engineering-retrospective.md)
 
 ## Abhängigkeiten und parallele Arbeit / Dependencies and parallel work
 
 DE: T001–T032 sind belegt. T028 wurde mit VoiceOver geprüft, T030 auf
 drei nativen Plattformen. T032 verknüpft Anforderungen und Evidence.
-T033 bleibt bis zum Merge und zur gesonderten Archivierungsfreigabe offen.
+T033 dokumentiert den lokalen Archivabschluss nach dem Implementierungsmerge und der gesonderten Freigabe.
 [Prüfnachweise](verification.md)
 
 EN: T001–T032 are evidenced. T028 was tested with VoiceOver and T030 on
 three native platforms. T032 maps requirements to evidence. T033
-remains open until merge and separate archive approval. [Evidence](verification.md)
+records local archival after the implementation merge and separate authorisation. [Evidence](verification.md)
 
 DE: T002 ist erledigt. Nach T001 können T003 und T004 parallel laufen. T005 wartet auf beide. T006–T009 sind nach der Einrichtung unabhängig, T010–T011 folgen. US-1 baut auf der gemeinsamen Grundlage auf, US-2 ergänzt Austausch und Anzeige, US-3 erweitert diese Pfade um Ablehnung, Teilfehler und Verbraucherprüfung. Jede Story hat einen eigenen Prüfnachweis. T027–T029 können nach den Stories parallel laufen. T030–T032 schließen lokale Abnahme, Dokumentation und Rückschau ab. T033 folgt erst nach Merge und Archivierungsfreigabe.
 

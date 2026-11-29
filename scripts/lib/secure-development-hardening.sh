@@ -698,6 +698,11 @@ sdh_linked_intake_input_paths() {
     resolved_path="$(sdh_resolve_linked_intake_path "$repo" "$intake_path")" || return 1
     archive_stamp="$(basename "$resolved_path" | sed -nE 's/^.*\.([0-9]{3}-[^/]+)\.md$/\1/p')"
     [ -n "$archive_stamp" ] || continue
+    if [ "$manifest_relative" = 'specs/intake-series/aoc-raw-features/manifest.json' ] &&
+       [ "$resolved_path" = 'requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md' ]; then
+      printf '%s\n' 'specs/005-reference-agentic-workspace/intake-lifecycle.json' \
+        'specs/intake-series/aoc-raw-features/review-gate.json' 'scripts/validate-aoc-raw-review-gate.py'
+    fi
     state_path="specs/$archive_stamp/autonomous-run-state.json"
     [ ! -f "$repo/$state_path" ] || printf '%s\n' "$state_path"
   done < <(sdh_jq -r '.orderedTargets[].path' "$repo/$manifest_relative")
@@ -1036,6 +1041,15 @@ sdh_feature_cell() {
   local spec_file feature_dir state_file archive_stamp mapped_path proof_path prior_stamped_path
   local verified_feature=""
   local -a candidates=()
+
+  # The manually delivered RAW-01 uses Git-bound lifecycle evidence, not a simulated run state.
+  if [ "$status" = 'Completed' ] &&
+     [ "$manifest" = "$repo/specs/intake-series/aoc-raw-features/manifest.json" ] &&
+     [ "$intake_path" = 'requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md' ]; then
+    python3 "$repo/scripts/validate-aoc-raw-review-gate.py" --archive-only >&2 || return 1
+    sdh_markdown_link "$repo" "$view_path" 'specs/005-reference-agentic-workspace' directory
+    return
+  fi
 
   if [ "$status" = "Completed" ] && [ -d "$repo/specs" ]; then
     while IFS= read -r spec_file; do

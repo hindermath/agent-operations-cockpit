@@ -2,6 +2,8 @@
   "schemaVersion": "1.0",
   "seriesManifest": "specs/intake-series/aoc-raw-features/manifest.json",
   "initialCandidate": "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md",
+  "selectedCandidate": "requirements/intakes/active/Lastenheft_RAW-03-State-Truthfulness.md",
+  "intakeLifecycle": "specs/005-reference-agentic-workspace/intake-lifecycle.json",
   "prerequisite": {
     "intake": "requirements/intakes/history/Lastenheft_META-LH-05-Erste-Welle.md",
     "normalizedSha256": "cb255e60b49237f8cc655486b6529536b831b5b942f89f838678386bc31f930f",
@@ -9,7 +11,7 @@
   },
   "requiredReviews": [
     {
-      "intakePath": "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md",
+      "intakePath": "requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md",
       "authoringReceipt": "specs/intake-authoring-receipts/RAW-01-Reference-Agentic-Workspace.json",
       "singleReview": "specs/intake-review-results/raw-01-reference-agentic-workspace-2026-11-29-mstest.json",
       "report": "docs/reviews/raw-01-reference-agentic-workspace-2026-11-29-mstest.md"

@@ -10,7 +10,7 @@
       "owner": "AOC RAW-01 Maintainer",
       "audiences": ["IT-Auszubildende / IT apprentices", "Maintainer und Prüfer / Maintainers and reviewers"],
       "readerPaths": ["README -> Quickstart -> CLI contract", "Quickstart -> verification -> outstanding checks"],
-      "canonicalSource": "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md",
+      "canonicalSource": "requirements/intakes/archive/Lastenheft_RAW-01-Reference-Agentic-Workspace.005-reference-agentic-workspace.md",
       "navigationImpact": "README verweist auf den Quickstart und den Abnahmestand. / README links to the quickstart and current verification.",
       "documentClass": "ActiveSemantic",
       "languageStrategy": "DE-first / EN-second, CEFR B2; both languages appear together.",

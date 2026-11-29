@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesOperation",
+  "operationId": "8cb132f5-ad47-4ee6-bb0f-bf6e5cea0dae",
+  "seriesId": "88f6c448-2a4f-4217-941b-7909d85d3b74",
+  "type": "Update",
+  "status": "Published",
+  "authorityEvidence": "The user explicitly approved the local MSTest and MTP v2 contract update for RAW-01 and feature 005, the active RAW source and series bindings, and validation. Excludes META-LH-02 and its historical evidence, implementation, and delivery.",
+  "authoringMilestone": "requirements/intakes/history/Lastenheft_META-LH-05-Erste-Welle.md",
+  "priorSeriesEvidence": "specs/intake-series/aoc-phase-2/operation.json",
+  "preservedBacklog": {
+    "requirements/intakes/backlog/Lastenheft_RAW-01-Reference-Agentic-Workspace.md": "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md",
+    "requirements/intakes/backlog/Lastenheft_RAW-03-State-Truthfulness.md": "requirements/intakes/active/Lastenheft_RAW-03-State-Truthfulness.md",
+    "requirements/intakes/backlog/Lastenheft_RAW-02-Workspace-Orchestrator.md": "requirements/intakes/active/Lastenheft_RAW-02-Workspace-Orchestrator.md",
+    "requirements/intakes/backlog/Lastenheft_RAW-04-Presentation-Fabric.md": "requirements/intakes/active/Lastenheft_RAW-04-Presentation-Fabric.md",
+    "requirements/intakes/backlog/Lastenheft_RAW-05-Execution-Nodes.md": "requirements/intakes/active/Lastenheft_RAW-05-Execution-Nodes.md",
+    "requirements/intakes/backlog/Lastenheft_RAW-06-CLI-Environment-Orchestration.md": "requirements/intakes/active/Lastenheft_RAW-06-CLI-Environment-Orchestration.md",
+    "requirements/intakes/backlog/Lastenheft_RAW-07-Hardware-Capability-Layer.md": "requirements/intakes/active/Lastenheft_RAW-07-Hardware-Capability-Layer.md",
+    "requirements/intakes/backlog/Lastenheft_RAW-08-Workflow-Engine.md": "requirements/intakes/active/Lastenheft_RAW-08-Workflow-Engine.md",
+    "requirements/intakes/backlog/Lastenheft_RAW-09-Preset-Evolution.md": "requirements/intakes/active/Lastenheft_RAW-09-Preset-Evolution.md"
+  },
+  "reviewGate": "specs/intake-series/aoc-raw-features/review-gate.json",
+  "documentationImpact": {
+    "decision": "UpdateRequired",
+    "source": "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md",
+    "owner": "AOC maintainer",
+    "documents": [
+      "docs/decisions/iad103-mstest-receipt.md",
+      "docs/decisions/open-decisions.md",
+      "requirements/intakes/series/order.md",
+      "specs/005-reference-agentic-workspace/spec.md",
+      "specs/005-reference-agentic-workspace/plan.md",
+      "specs/005-reference-agentic-workspace/tasks.md",
+      "specs/005-reference-agentic-workspace/research.md",
+      "specs/005-reference-agentic-workspace/quickstart.md",
+      "specs/005-reference-agentic-workspace/checklists/requirements.md",
+      "specs/005-reference-agentic-workspace/checklists/workspace-snapshot.md"
+    ]
+  },
+  "scope": "Update the RAW-01 target hash and current Single review after IAD103 switches to MSTest. Series ID, order, roots, dependencies and lifecycle remain unchanged. Renew only the affected shared-register bindings of active RAW-03, RAW-07, RAW-08 and RAW-09; preserve historical META evidence.",
+  "initialReviewGateValidator": "scripts/validate-aoc-raw-review-gate.py",
+  "predecessorOperation": "specs/intake-series-archive/88f6c448-2a4f-4217-941b-7909d85d3b74/8cb132f5-ad47-4ee6-bb0f-bf6e5cea0dae/operation.json",
+  "supersedes": {
+    "receiptPath": "specs/intake-series-archive/88f6c448-2a4f-4217-941b-7909d85d3b74/8cb132f5-ad47-4ee6-bb0f-bf6e5cea0dae/receipt.json",
+    "receiptNormalizedSha256": "f92b5cb8ce791b7ba5d4ba1aa765575fbd2ff2e8a0dc24e9b2b7c85dd758b8c7",
+    "manifestArchivePath": "specs/intake-series-archive/88f6c448-2a4f-4217-941b-7909d85d3b74/8cb132f5-ad47-4ee6-bb0f-bf6e5cea0dae/manifest.json",
+    "manifestArchiveSha256": "8eb74970eb2d63a02c8157d563d375aaca662bd5da799a6f603bfae9316698fc"
+  },
+  "memberChange": {
+    "path": "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md",
+    "previousNormalizedSha256": "bff83798789bf565b4e0b679f467f6384dcf6820fda78fcaa4fff30d54a83820",
+    "normalizedSha256": "027f226cf7fb63f3ac5fcc2f089ada4339452274932f270854c3d7e904098554"
+  },
+  "predecessorOperationSha256": "2ccd5b7be3584bd5deb49ffdc0277b1e4bab4fc8fdfeebc67641da14714baab3",
+  "predecessorReviewGate": "specs/intake-series-archive/88f6c448-2a4f-4217-941b-7909d85d3b74/8cb132f5-ad47-4ee6-bb0f-bf6e5cea0dae/review-gate.json",
+  "predecessorReviewGateSha256": "0a99233103a2400c9468524a97e1db8e1a4b82194960a5ca808a0ad06ca68914",
+  "refreshedDecisionRegisterSources": [
+    "specs/intake-authoring-receipts/RAW-03-State-Truthfulness.json",
+    "specs/intake-authoring-receipts/RAW-07-Hardware-Capability-Layer.json",
+    "specs/intake-authoring-receipts/RAW-08-Workflow-Engine.json",
+    "specs/intake-authoring-receipts/RAW-09-Preset-Evolution.json"
+  ]
+}
