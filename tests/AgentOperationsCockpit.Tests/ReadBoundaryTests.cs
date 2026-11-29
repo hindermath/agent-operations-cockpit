@@ -96,13 +96,11 @@ internal sealed class LocalFixture : IDisposable
 
     private static string GetTemporaryDirectory()
     {
-        var temporary = new DirectoryInfo(Path.GetTempPath());
-        var folder = temporary.ResolveLinkTarget(returnFinalTarget: true)?.FullName ?? temporary.FullName;
-        // macOS commonly spells the real /private/var path as /var.
-        if (OperatingSystem.IsMacOS() && folder.StartsWith("/var/", StringComparison.Ordinal))
-            folder = "/private" + folder;
         var created = Directory.CreateTempSubdirectory("aoc-raw01-").FullName;
-        return Path.Combine(folder, Path.GetFileName(created));
+        // macOS commonly spells the real /private/var path as /var.
+        if (OperatingSystem.IsMacOS() && created.StartsWith("/var/", StringComparison.Ordinal))
+            return "/private" + created;
+        return created;
     }
 
     public AuthorisedRoot Grant(IWorkspaceMetadata boundary, string id)

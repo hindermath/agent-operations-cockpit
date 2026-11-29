@@ -66,15 +66,14 @@ public sealed class WorkspaceReferenceFlowTests
         int deniedTargetReads = counts.MetadataByteReads - beforeDenied;
         Assert.AreEqual(0, deniedTargetReads);
 
-        // Written by the test harness only, after both captures and all assertions.
-        if (Environment.GetEnvironmentVariable("AOC_RAW01_NATIVE_PROOF") is { Length: > 0 } proof)
-            File.WriteAllText(proof, JsonSerializer.Serialize(new
-            {
-                payloadSha256 = Convert.ToHexStringLower(SHA256.HashData(payload)),
-                fixtureBefore = original, fixtureAfter = after,
-                counts.NativeOpenAttempts, counts.MetadataByteReads, counts.WritableOpenAttempts,
-                deniedTargetReads, toolCanaryTriggered = File.Exists(marker)
-            }));
+        // The test runner captures this path-free evidence after all assertions.
+        Console.WriteLine("RAW01 evidence " + JsonSerializer.Serialize(new
+        {
+            payloadSha256 = Convert.ToHexStringLower(SHA256.HashData(payload)),
+            fixtureBefore = original, fixtureAfter = after,
+            counts.NativeOpenAttempts, counts.MetadataByteReads, counts.WritableOpenAttempts,
+            deniedTargetReads, toolCanaryTriggered = File.Exists(marker)
+        }));
     }
 
     private static string Fingerprint(string path) => Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(

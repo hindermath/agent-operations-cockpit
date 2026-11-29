@@ -122,7 +122,6 @@ jobs:
           $decision = (Get-Content -LiteralPath docs/decisions/dec-t02-receipt.md -Raw -Encoding utf8).Replace("`r`n", "`n")
           $decisionHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($decision))).ToLowerInvariant()
           "RAW01 decisionSha256=$decisionHash"
-          $env:AOC_RAW01_NATIVE_PROOF = Join-Path $env:RUNNER_TEMP 'raw01-native-proof.json'
           'RAW01 dotnet restore AgentOperationsCockpit.slnx --locked-mode'
           dotnet restore $solutions[0].FullName --locked-mode
           "RAW01 restoreExit=$LASTEXITCODE"
@@ -130,9 +129,16 @@ jobs:
           dotnet build $solutions[0].FullName --no-restore --configuration Release
           "RAW01 buildExit=$LASTEXITCODE"
           'RAW01 dotnet test --solution AgentOperationsCockpit.slnx --no-build --configuration Release (Microsoft.Testing.Platform)'
-          dotnet test --solution $solutions[0].FullName --no-build --configuration Release
+          $testOutput = @(dotnet test --solution $solutions[0].FullName --no-build --configuration Release -- --show-test-results passed --show-stdout All)
+          $testOutput
           "RAW01 testExit=$LASTEXITCODE"
-          if (-not (Test-Path -LiteralPath $env:AOC_RAW01_NATIVE_PROOF -PathType Leaf)) {
-              throw 'RAW-01 native fixture evidence did not run.'
+          $evidenceLines = @($testOutput | Where-Object { $_ -match 'RAW01 evidence \{' })
+          if ($evidenceLines.Count -ne 1) { throw 'Expected exactly one RAW-01 native fixture evidence line.' }
+          $evidenceJson = [regex]::Match($evidenceLines[0], 'RAW01 evidence (\{.*\})').Groups[1].Value
+          $evidence = $evidenceJson | ConvertFrom-Json
+          if (-not $evidence.payloadSha256 -or $evidence.fixtureBefore -ne $evidence.fixtureAfter -or
+              $evidence.NativeOpenAttempts -le 0 -or $evidence.MetadataByteReads -ne 18 -or
+              $evidence.WritableOpenAttempts -ne 0 -or $evidence.deniedTargetReads -ne 0 -or
+              $evidence.toolCanaryTriggered) {
+              throw 'RAW-01 native fixture evidence is incomplete or unsafe.'
           }
-          'RAW01 evidence ' + (Get-Content -LiteralPath $env:AOC_RAW01_NATIVE_PROOF -Raw)
