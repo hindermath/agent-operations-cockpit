@@ -2,7 +2,7 @@
 
 **Datum / Date** 2026-11-28 · **Branch** `codex/raw-01-specify` · **Clarify-Revision / Clarify revision** `617d9efd7cdef61b1fb282333699c49a147700a0`
 
-**Grundlagen / Inputs** [Spezifikation / Specification](spec.md) · [Specify-Checkliste / Specify checklist](checklists/requirements.md) · [Aktiver Intake / Active intake](../../requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md) · [Ready-Einzelreview / Ready Single review](../../docs/reviews/raw-01-reference-agentic-workspace-2026-11-27-dotnet11.md) · [Konstitution / Constitution](../../.specify/memory/constitution.md)
+**Grundlagen / Inputs** [Spezifikation / Specification](spec.md) · [Specify-Checkliste / Specify checklist](checklists/requirements.md) · [Aktiver Intake / Active intake](../../requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md) · [Ready-Einzelreview / Ready Single review](../../docs/reviews/raw-01-reference-agentic-workspace-2026-11-29-mstest.md) · [Konstitution / Constitution](../../.specify/memory/constitution.md)
 
 ## Zusammenfassung / Summary
 
@@ -17,7 +17,7 @@ EN: RAW-01 observes Git and tool status within explicitly authorised roots. A sh
 | Sprache und Laufzeit / Language and runtime | C# 15 mit plattformneutralem `net11.0`. C# 15 folgt aus dem Ziel-Framework. / C# 15 with platform-neutral `net11.0`. The target framework selects C# 15. |
 | Typ und Abhängigkeiten / Type and dependencies | Core-Bibliothek und lokale CLI. `System.Text.Json` aus der .NET-Basisbibliothek. Git-Adapter im Prozess, dessen Auswahl vom Grenznachweis abhängt. / Core library and local CLI. `System.Text.Json` from .NET. In-process Git adapter selected subject to boundary proof. |
 | Speicherung / Storage | Eingabedokument und Snapshot im Speicher. Nur autorisierte Lesezugriffe, Ausgabe über die Standardkanäle. / Request and snapshot in memory. Authorised reads and output through standard streams. |
-| Ziel und Test / Target and test | macOS, Linux und Windows. Stabile xUnit.net-v3-Pakete und Microsoft Testing Platform v2 mit `dotnet test`. / macOS, Linux and Windows. Stable xUnit.net v3 packages and Microsoft Testing Platform v2 through `dotnet test`. |
+| Ziel und Test / Target and test | macOS, Linux und Windows. MSTest mit stabilen Paketen und Microsoft Testing Platform v2 über `dotnet test`. Die Runner-Auswahl gilt nur für Produkttests. / macOS, Linux and Windows. MSTest with stable packages and Microsoft Testing Platform v2 through `dotnet test`. Runner selection applies only to product tests. |
 | Umfang und Leistung / Scope and performance | Ein Lauf pro Eingabe mit gelisteten Arbeitskopien und Werkzeugen. Deduplizieren, vor dem Lesen filtern und deterministisch sortieren. Referenzfall mit drei Arbeitskopien. Kein quantitativer Laufzeitgrenzwert im Intake. / One capture per request with listed working copies and tools. Deduplicate, filter before reading and sort deterministically. Three-working-copy reference case. The intake sets no timing threshold. |
 
 ## Konstitutionsprüfung / Constitution check
@@ -64,7 +64,7 @@ EN: The product owner explicitly approved the solution and project layout below 
 AgentOperationsCockpit.slnx
 src/AgentOperationsCockpit.Core/     # Domain, use cases, restricted read interfaces
 src/AgentOperationsCockpit.Cli/      # Platform adapters, composition, projections
-tests/AgentOperationsCockpit.Tests/  # xUnit.net v3 / Microsoft Testing Platform v2
+tests/AgentOperationsCockpit.Tests/  # MSTest / Microsoft Testing Platform v2
 ```
 
 ## Rückverfolgung und Prüfumfang / Traceability and verification scope
@@ -88,5 +88,6 @@ EN: The feature owner maintains the specification as the business source and ver
 ## Entscheidungspunkte und Aufwand / Decision points and complexity
 
 - DE: DEC-T02 ist freigegeben. Der technische Owner weist sichere Git- und Pfadlesezugriffe vor Adapter-Zulassung nach. Der technische Owner belegt die fünf Pflichtfälle aus US-1.4 mit erlaubten Metadaten. Die Metadaten-Nachweismatrix in der Recherche bindet diese Fälle und den zusätzlichen Fall `Unknown` mit strukturiertem Fehler bei unzureichenden Metadaten. Ein Adapter, der für einen Pflichtfall Arbeitsdateiinhalte lesen müsste, erfüllt die Zulassungsbedingungen nicht. / EN: DEC-T02 is approved. The technical owner proves safe Git and path reads before adapter admission. The technical owner demonstrates all five required US-1.4 cases using permitted metadata. The research evidence matrix binds these cases and the additional Unknown case with a structured error for insufficient metadata. An adapter that needs working-file contents for a required case fails admission.
-- DE: Kein Konstitutionsverstoß im Entwurf. Der getrennte Dateizugriffsport erlaubt Grenzprüfung und sichere Negativtests. Eine zusätzliche Runtime-Bibliothek braucht einen belegten Grund und AC-009. / EN: The design introduces no constitutional exception. The separate file-access interface supports boundary enforcement and safe negative tests. An additional runtime library requires a documented reason and AC-009 evidence.
+- DE: Der getrennte Dateizugriffsport erlaubt Grenzprüfung und sichere Negativtests. Eine zusätzliche Runtime-Bibliothek braucht einen belegten Grund und AC-009. / EN: The separate file-access interface supports boundary enforcement and safe negative tests. An additional runtime library requires a documented reason and AC-009 evidence.
+- DE: Die AOC-Testbaseline für MSTest/MTP v2 muss vor der Umsetzung formal freigegeben sein. Die Entscheidung zu IAD103 ersetzt nur die Testframework-Wahl. / EN: The AOC test baseline for MSTest/MTP v2 requires formal approval before implementation. IAD103 supersedes only the test framework choice. [Entscheidungsnachweis / Decision receipt](../../docs/decisions/iad103-mstest-receipt.md)
 - DE: Phase 0 dokumentiert Entscheidungen, Phase 1 den prüfbaren Entwurf. Phase 2 bleibt ein Übergabepunkt für einen gesonderten Auftrag. / EN: Phase 0 records decisions and Phase 1 defines the design and its checks. Phase 2 remains a handoff for a separately authorised run. [Forschung / Research](research.md) · [Datenmodell / Data model](data-model.md) · [CLI-Vertrag / CLI contract](contracts/cli.md) · [Quickstart](quickstart.md)

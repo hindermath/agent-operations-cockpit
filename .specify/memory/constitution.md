@@ -1,3 +1,14 @@
+<!--
+Sync Impact Report / Sync-Auswirkungsbericht
+Version change / Versionswechsel: 1.23.0 -> 1.24.0 (minor: AOC product test baseline).
+Scope / Umfang: AOC Level-2 registry row only; no shared principle change,
+  new section, removed section or deferred placeholder.
+Reviewed / Geprüft: spec, plan and tasks templates and shared agent guidance.
+  No changes needed; the templates already require the project baseline.
+Approval / Freigabe: explicit approval of v1.24.0 by the project owner on
+  2026-11-29. The amendment takes effect with the merge; no product
+  implementation on the pre-merge revision.
+-->
 <!-- Mermaid/report Sync Impact 2026-09-13: 1.22.0 -> 1.23.0 (minor: new mandatory governance).
 Added: Mermaid and feature completion reports. Removed: none. Updated: agent guidance, intake profile,
 spec/plan/tasks templates and completion-report-template.md. No deferred placeholders. /
@@ -23,7 +34,7 @@ DE: Der Bericht wird gespeichert und nach jedem Lauf sichtbar ausgegeben;
 EN: The report is saved and shown after every run; efficiency guardrails do not
   weaken mandatory gates.
 -->
-# Constitution v1.23.0
+# Constitution v1.24.0
 
 # home-baseline Constitution
 
@@ -936,7 +947,7 @@ project context.
 
 | Level-2 Project | Runtime / Language | Build & Test Baseline | Docs / A11Y Baseline | Statistics Baseline | Agent Surfaces |
 |---|---|---|---|---|---|
-| `RiderProjects/AgentOperationsCockpit` | Python 3.9+ Standardbibliothek; Bash 5+/PowerShell Core 7+ Governance-Skripte; C#/.NET ist Produktkontext, kein vorhandenes Feature-Runtime-Scaffold. / Python standard library and governance scripts; C#/.NET is product context, no current feature runtime scaffold. | Bestehende Python `unittest`-Tests (z. B. `specs/003-authoring-contract/contracts/test_validate_authoring_contract.py`, `scripts/tests/test_home_sync_files.py`) und gepaarte native Bash-/PowerShell-Validierung einschließlich Sequencing-Suite; bestehende GitHub-Workflow-Matrix, keine neue Testwerkzeugfamilie. / Existing unittest, paired native validation/sequencing suites and workflow matrix; no new tooling family. | `docs/` und CLI: DE-first/EN-second, CEFR B2, WCAG 2.2 AA soweit anwendbar; Homogeneity, Help-/Manpage- und semantische A11Y-Prüfung. / Docs and CLI with paired language, B2 and applicable AA review. | Manuell `80`, Thorsten-Solo `125` Zeilen/Arbeitstag; Profil 2, Methodik v2, `docs/project-statistics.config.json` und bestehende Renderer. / Manual 80, solo 125 lines/workday; Profile 2 and methodology v2. | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.github/agents/copilot-instructions.md`, Spec-Kit surfaces (`.agents/skills/`, `.specify/`, generated commands/prompts) |
+| `RiderProjects/AgentOperationsCockpit` | Python 3.9+ Standardbibliothek; Bash 5+/PowerShell Core 7+ Governance-Skripte; Produkt: plattformneutrales .NET 11 und C# 15. / Python standard library and paired governance scripts; product: platform-neutral .NET 11 and C# 15. | Bestehende Python `unittest`-Tests (z. B. `specs/003-authoring-contract/contracts/test_validate_authoring_contract.py`, `scripts/tests/test_home_sync_files.py`) und gepaarte native Bash-/PowerShell-Validierung einschließlich Sequencing-Suite; bestehende GitHub-Workflow-Matrix. Produkttests verwenden MSTest mit Microsoft Testing Platform v2 und `dotnet test` auf macOS, Linux und Windows. Die Runner-Auswahl gilt nur für Produkttests; Maintenance-TUI bleibt bei MSTest/VSTest. / Existing unittest, paired native validation and sequencing suites, and workflow matrix. Product tests use MSTest with Microsoft Testing Platform v2 and dotnet test on macOS, Linux and Windows. Runner selection is product-only; maintenance TUI retains MSTest/VSTest. | `docs/` und CLI: DE-first/EN-second, CEFR B2, WCAG 2.2 AA soweit anwendbar; Homogeneity, Help-/Manpage- und semantische A11Y-Prüfung. / Docs and CLI with paired language, B2 and applicable AA review. | Manuell `80`, Thorsten-Solo `125` Zeilen/Arbeitstag; Profil 2, Methodik v2, `docs/project-statistics.config.json` und bestehende Renderer. / Manual 80, solo 125 lines/workday; Profile 2 and methodology v2. | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.github/agents/copilot-instructions.md`, Spec-Kit surfaces (`.agents/skills/`, `.specify/`, generated commands/prompts) |
 | `C64Projects/cc65` | C/C89-oriented host tools, 6502 assembler/runtime libraries, C64 and 8-bit target support | GNU `make`; `make`, `make test`, `make check`, `make checkstyle`, `make -C targettest SYS=c64` | `doc/`, `samples/`, generated `html/`; DE-first/EN-second additions where local scope allows; no color-only meaning | Manual conservative `80` lines/workday; no C# default unless a justified Thorsten-Solo baseline is documented | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, Spec-Kit command/prompt surfaces |
 | `container-images/absdd-image-sandbox` | Python helper scripts plus Bash/PowerShell automation for a Docker/Podman Compose agent-sandbox image | `podman compose config --no-interpolate`; `podman compose build --pull`; `podman compose up -d`; `uvx pre-commit run --all-files`; SBOM scripts under `scripts/` | README, compliance plan, `docs/security/`, audit-log guidance, SBOM notes, and CLI output remain text-first and WCAG 2.2 AA-oriented where applicable | Manual conservative `80`; no C#/.NET default | `AGENTS.md`, `COMPLIANCE-PLAN_RL-SE-001.md`, `.gitlab/` review surfaces, container/security docs, and local hook surfaces |
 | `RiderProjects/InventarWorkerService` | .NET 10 / C# 14 multi-project inventory solution: worker/API, harvester, Terminal UI, shared libraries, SQLite/MongoDB/PostgreSQL | `dotnet restore/build/test` on `InventarWorkerService.sln`; MSTest unit/integration tests; Playwright setup when required | DocFX output and learner-facing docs require text-oriented A11Y review; generated `api/` and `_site/` remain build artefacts | Manual conservative `80`; repo-specific Thorsten-Solo `100` lines/workday unless all agent files change it | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, Spec-Kit surfaces |
@@ -1169,7 +1180,7 @@ Community/catalog coordination is tracked in `github/spec-kit#2362`.
 `.github/copilot-instructions.md` for per-agent operational guidance. This
 constitution is the authoritative policy layer above all agent-specific files.
 
-**Version**: 1.23.0 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-09-13
+**Version**: 1.24.0 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-11-29
 
 <!-- EN: constitution.md placeholder
 [DE-Zusammenfassung: constitution.md beschreibt die Prinzipien und Standards für alle home-baseline Workspaces.]

@@ -28,6 +28,11 @@ the selected candidate.*
 RAW-01 verwendet als plattformneutralen Vertrag .NET 11 (`net11.0`) mit C# 15. /
 *RAW-01 uses .NET 11 (`net11.0`) with C# 15 for its platform-neutral contract.*
 
+Für Produkttests gilt MSTest mit Microsoft Testing Platform v2. Die neue
+Framework-Wahl ändert weder Reihenfolge noch Status der RAW-Intakes. /
+*Product tests use MSTest with Microsoft Testing Platform v2. The framework
+change does not change RAW intake order or status.*
+
 [Neun Einzelreviews und Receipts / Nine single reviews and receipts](../../../specs/intake-series/aoc-raw-features/review-gate.json)
 
 Die lesende Prüfung für RAW-01 verwendet Python, Bash und PowerShell. /

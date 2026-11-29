@@ -149,7 +149,7 @@
       "sourceId": "SRC007",
       "order": 7,
       "kind": "File",
-      "label": "Open and confirmed decision register after RAW-01 DEC-T02 approval",
+      "label": "Open and confirmed decision register after the RAW-01 IAD103 MSTest decision",
       "location": "Repository",
       "path": "docs/decisions/open-decisions.md",
       "requestedUrl": "N/A",
@@ -162,8 +162,8 @@
       "lastModified": "N/A",
       "redirectChain": [],
       "rawSha256": "N/A",
-      "normalizedSha256": "10e9de533bb5ad8bd62a72afcb1c95d26690182f33fc5007c3ea79113830bfe7",
-      "gitBlob": "aff976663b8512bdc05860208fac808e85520bd9",
+      "normalizedSha256": "7db44eb766213bf2698189f0639198c8d8cb5bc58320888a01329c95c113427a",
+      "gitBlob": "N/A",
       "proofBoundary": "RepositoryAtDecisionRegisterRefresh"
     },
     {

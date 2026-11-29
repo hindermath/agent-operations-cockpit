@@ -1174,3 +1174,13 @@ binds the active RAW-01 intake at the given target hash. The verified
 bindings confirm the existing findings in AOC.*
 
 [Hashgebundenes AEPS-Receipt / Hash-bound AEPS receipt](receipts/2026-11-27-raw-01-dotnet11-ready.md)
+
+## 2026-11-29 · RAW-01 nach MSTest-Umstellung / RAW-01 after the MSTest change
+
+Keine neue AEPS-Evidence. Das neue `Ready`-Einzelreview
+`163ae0b2-cee3-4d68-9377-5173a97f3ae3` bestätigt die bestehende Nachweiskette;
+die Framework-Wahl bleibt AOC-spezifisch. / *No new AEPS evidence. The new
+Ready Single review confirms the existing evidence chain; the framework
+choice remains specific to AOC.*
+
+[Hashgebundenes AEPS-Receipt / Hash-bound AEPS receipt](receipts/2026-11-29-raw-01-mstest-ready.md)
