@@ -11,8 +11,8 @@
     {
       "intakePath": "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md",
       "authoringReceipt": "specs/intake-authoring-receipts/RAW-01-Reference-Agentic-Workspace.json",
-      "singleReview": "specs/intake-review-results/raw-01-reference-agentic-workspace-2026-11-27-dotnet11.json",
-      "report": "docs/reviews/raw-01-reference-agentic-workspace-2026-11-27-dotnet11.md"
+      "singleReview": "specs/intake-review-results/raw-01-reference-agentic-workspace-2026-11-29-mstest.json",
+      "report": "docs/reviews/raw-01-reference-agentic-workspace-2026-11-29-mstest.md"
     },
     {
       "intakePath": "requirements/intakes/active/Lastenheft_RAW-03-State-Truthfulness.md",

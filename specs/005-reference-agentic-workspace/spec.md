@@ -6,7 +6,7 @@
 
 **Status** Entwurf nach Clarify / Draft after Clarify
 
-**Quelle / Input** [Aktiver RAW-01-Intake / Active RAW-01 intake](../../requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md) · [Ready-Einzelreview / Ready Single review](../../docs/reviews/raw-01-reference-agentic-workspace-2026-11-27-dotnet11.md)
+**Quelle / Input** [Aktiver RAW-01-Intake / Active RAW-01 intake](../../requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md) · [Ready-Einzelreview / Ready Single review](../../docs/reviews/raw-01-reference-agentic-workspace-2026-11-29-mstest.md)
 
 ## Nutzungsszenarien und Prüfung / User scenarios and testing
 
@@ -689,12 +689,12 @@ this independently of a real workspace.
   Schichten, bleiben frei von Windows-spezifischen Abhängigkeiten. /
   *IAD101 and AC-004 bind platform-neutral net11.0 and C# 15. Domain and
   core, the business layers, stay free of Windows-specific dependencies.*
-- **Testvertrag / Test contract** · IAD103 und AC-006 verlangen xUnit.net v3
+- **Testvertrag / Test contract** · IAD103 und AC-006 verlangen MSTest
   mit Microsoft Testing Platform v2, stabile Pakete und `dotnet test`
   auf macOS, Linux und Windows. AC-009 verlangt vor der ersten Paketübernahme
   stabile Versionsauflösung, erfolgreichen Restore, Schwachstellenprüfung
   und eine begründete Entscheidung zur Software-Stückliste (SBOM). /
-  *IAD103 and AC-006 require xUnit.net v3 with Microsoft Testing Platform v2,
+  *IAD103 and AC-006 require MSTest with Microsoft Testing Platform v2,
   stable packages and dotnet test on macOS, Linux and Windows. AC-009 requires
   stable version resolution, successful restore, vulnerability checking and
   a reasoned software bill of materials (SBOM) decision before first adoption.*

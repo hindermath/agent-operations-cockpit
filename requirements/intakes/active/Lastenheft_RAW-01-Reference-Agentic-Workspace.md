@@ -43,10 +43,10 @@ target is a read-only discovery and snapshot reference contract without hidden w
   `net11.0` identifies the platform-neutral .NET 11 target. C# 15 is the
   corresponding language version. Domain and core are the
   operating-system-independent business layers.*
-- **xUnit.net v3 und Microsoft Testing Platform v2:** xUnit.net ist das
+- **MSTest und Microsoft Testing Platform v2:** MSTest ist das
   Testframework; Microsoft Testing Platform erkennt und startet die Tests.
   `dotnet test` ist der gemeinsame Kommandozeilenaufruf. Eine **Fixture** ist ein
-  vorbereiteter positiver oder negativer Testfall. / *xUnit.net is the test
+  vorbereiteter positiver oder negativer Testfall. / *MSTest is the test
   framework; Microsoft Testing Platform discovers and runs the tests. `dotnet
   test` is the shared command-line invocation. A fixture is a prepared positive
   or negative test case.*
@@ -134,12 +134,12 @@ RAW-02, RAW-03, RAW-05, and RAW-06.*
   and core.*
 - **Software-Lieferkette / Software supply chain:** Für diese reine
   Intake-Reparatur ohne Code, Build oder Paketinstallation ist die
-  Lieferkettenprüfung `N/A`. Vor der Übernahme von xUnit.net, Microsoft Testing
+  Lieferkettenprüfung `N/A`. Vor der Übernahme von MSTest, Microsoft Testing
   Platform oder einer anderen Abhängigkeit MUSS die Anwendbarkeit neu bewertet
   und durch stabile Versionsauflösung, Restore-, Schwachstellen- und, soweit
   anwendbar, SBOM-Nachweise belegt werden. / *Supply-chain validation is `N/A`
   for this intake-only repair, which adds no code, build, or package install.
-  Before adopting xUnit.net, Microsoft Testing Platform, or another dependency,
+  Before adopting MSTest, Microsoft Testing Platform, or another dependency,
   applicability MUST be reassessed and evidenced by stable version resolution,
   restore and vulnerability checks, and an SBOM where applicable.*
 
@@ -147,8 +147,9 @@ RAW-02, RAW-03, RAW-05, and RAW-06.*
 
 Dateisystem und Prozessausgaben sind untrusted. Read-only Authority endet an
 den benannten Roots. / *File-system and process output is untrusted. Read-only
-authority ends at the named roots.* Paket A beantwortet die drei technischen
-Vertragsfragen: / *Package A answers the three technical contract questions:*
+authority ends at the named roots.* Die drei technischen Vertragsentscheidungen gelten in der
+folgenden bestätigten Fassung. / *The following confirmed decisions define
+the three technical contracts.*
 
 - **IAD101 – TFM:** Der Referenzvertrag verwendet `net11.0` als
   plattformneutrales Target Framework und C# 15 als Sprachversion.
@@ -164,11 +165,12 @@ Vertragsfragen: / *Package A answers the three technical contract questions:*
   *`WorkspaceSnapshot` is a versioned canonical JSON document with an explicit
   schema version and JSON Schema. Console output is only a projection of the
   same model.*
-- **IAD103 – Testframework:** Der Testvertrag verwendet xUnit.net v3 mit
+- **IAD103 – Testframework:** Der Testvertrag verwendet MSTest mit
   Microsoft Testing Platform v2, ausschließlich stabile Pakete und den
-  plattformneutralen Aufruf `dotnet test`. / *The test contract uses xUnit.net
-  v3 with Microsoft Testing Platform v2, stable packages only, and the portable
+  plattformneutralen Aufruf `dotnet test`. / *The test contract uses MSTest
+  with Microsoft Testing Platform v2, stable packages only, and the portable
   `dotnet test` invocation.*
+  [Entscheidungsnachweis / Decision receipt](../../../docs/decisions/iad103-mstest-receipt.md)
 
 RAW-01 bleibt Root der Domain-Reihe; der Handoff führt unverändert zu RAW-03
 vor RAW-02. / *RAW-01 remains the domain-series root; its handoff still leads
@@ -200,9 +202,9 @@ fixtures. The mode is `manual-assisted`, followed by one separately authorised
   dieselben Snapshot-Felder und dieselbe Schemaversion. / *JSON Schema,
   canonical JSON, and the console projection carry the same snapshot fields
   and schema version.*
-- **AC-006:** Stabile xUnit.net-v3-Tests werden über Microsoft Testing Platform
+- **AC-006:** MSTest-Tests mit stabilen Paketen werden über Microsoft Testing Platform
   v2 mit `dotnet test` auf macOS, Linux und Windows erkannt und ausgeführt. /
-  *Stable xUnit.net v3 tests are discovered and run through Microsoft Testing
+  *MSTest tests using stable packages are discovered and run through Microsoft Testing
   Platform v2 with `dotnet test` on macOS, Linux, and Windows.*
 - **AC-007:** Positive und negative Fixtures belegen, dass Discovery und
   Snapshot keine Writes auslösen und dass Fehler Secrets, Credentials, private

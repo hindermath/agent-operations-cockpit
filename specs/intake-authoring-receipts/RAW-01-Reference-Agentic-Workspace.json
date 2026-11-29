@@ -1,27 +1,90 @@
 {
   "schemaVersion": "2.0",
   "documentType": "IntakeReceipt",
-  "receiptId": "896825a3-7477-4e7d-9238-a423c8367d8a",
+  "receiptId": "d83feae6-407a-4a21-bd09-6d943ba9cf30",
   "intakeId": "fbe82f90-1f0d-439b-bf2c-15b0dec8e605",
   "generator": {
     "preset": "intake-authoring-governance",
     "version": "0.3.14"
   },
-  "createdAt": "2026-11-27T18:10:59Z",
+  "createdAt": "2026-11-29T14:14:13Z",
   "operation": {
-    "operationId": "ac19ee85-58ec-4133-adfb-680082eeefa3",
+    "operationId": "ba38c832-282e-46ce-8935-ab71743f3a5a",
     "type": "Update",
-    "authorityEvidence": "The user explicitly approved the bounded RAW-01 intake update to .NET 11 and C# 15, rebinding the active RAW series, and a separate RAW-01 Single review before Specify."
+    "authorityEvidence": "The user explicitly approved the local MSTest and MTP v2 contract update for RAW-01 and feature 005, the active RAW source and series bindings, and validation. Excludes META-LH-02 and its historical evidence, implementation, and delivery."
   },
   "status": "ReadyForReview",
   "target": {
     "path": "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md",
-    "normalizedSha256": "bff83798789bf565b4e0b679f467f6384dcf6820fda78fcaa4fff30d54a83820"
+    "normalizedSha256": "027f226cf7fb63f3ac5fcc2f089ada4339452274932f270854c3d7e904098554"
   },
   "sources": [
     {
       "sourceId": "SRC001",
       "order": 1,
+      "kind": "File",
+      "label": "Previous accepted RAW-01 intake bytes",
+      "location": "Repository",
+      "path": "specs/intake-authoring-archive/fbe82f90-1f0d-439b-bf2c-15b0dec8e605/ba38c832-282e-46ce-8935-ab71743f3a5a/target.txt",
+      "requestedUrl": "N/A",
+      "finalUrl": "N/A",
+      "retrievedAt": "N/A",
+      "httpStatus": "N/A",
+      "contentType": "N/A",
+      "contentLength": "N/A",
+      "etag": "N/A",
+      "lastModified": "N/A",
+      "redirectChain": [],
+      "rawSha256": "N/A",
+      "normalizedSha256": "bff83798789bf565b4e0b679f467f6384dcf6820fda78fcaa4fff30d54a83820",
+      "gitBlob": "N/A",
+      "proofBoundary": "Repository path and normalized SHA-256"
+    },
+    {
+      "sourceId": "SRC002",
+      "order": 2,
+      "kind": "File",
+      "label": "Current IAD103 decision and approval",
+      "location": "Repository",
+      "path": "docs/decisions/iad103-mstest-receipt.md",
+      "requestedUrl": "N/A",
+      "finalUrl": "N/A",
+      "retrievedAt": "N/A",
+      "httpStatus": "N/A",
+      "contentType": "N/A",
+      "contentLength": "N/A",
+      "etag": "N/A",
+      "lastModified": "N/A",
+      "redirectChain": [],
+      "rawSha256": "N/A",
+      "normalizedSha256": "2ef86019a52a1fab3c10a765ab767171a4bf17461754411c21b915bc80788eaf",
+      "gitBlob": "N/A",
+      "proofBoundary": "Repository path and normalized SHA-256"
+    },
+    {
+      "sourceId": "SRC003",
+      "order": 3,
+      "kind": "File",
+      "label": "Active decision register with superseded IAD103 framework choice",
+      "location": "Repository",
+      "path": "docs/decisions/open-decisions.md",
+      "requestedUrl": "N/A",
+      "finalUrl": "N/A",
+      "retrievedAt": "N/A",
+      "httpStatus": "N/A",
+      "contentType": "N/A",
+      "contentLength": "N/A",
+      "etag": "N/A",
+      "lastModified": "N/A",
+      "redirectChain": [],
+      "rawSha256": "N/A",
+      "normalizedSha256": "7db44eb766213bf2698189f0639198c8d8cb5bc58320888a01329c95c113427a",
+      "gitBlob": "N/A",
+      "proofBoundary": "Repository path and normalized SHA-256"
+    },
+    {
+      "sourceId": "SRC004",
+      "order": 4,
       "kind": "File",
       "label": "Previous accepted intake bytes",
       "location": "Repository",
@@ -41,8 +104,8 @@
       "proofBoundary": "Repository path and normalized SHA-256"
     },
     {
-      "sourceId": "SRC002",
-      "order": 2,
+      "sourceId": "SRC005",
+      "order": 5,
       "kind": "Inline",
       "label": "User decision to target .NET 11 and C# 15 for RAW-01",
       "location": "SnapshotOnly",
@@ -62,8 +125,8 @@
       "proofBoundary": "SnapshotOnly"
     },
     {
-      "sourceId": "SRC003",
-      "order": 3,
+      "sourceId": "SRC006",
+      "order": 6,
       "kind": "File",
       "label": "Previous accepted intake bytes",
       "location": "Repository",
@@ -83,8 +146,8 @@
       "proofBoundary": "Repository path and normalized SHA-256"
     },
     {
-      "sourceId": "SRC004",
-      "order": 4,
+      "sourceId": "SRC007",
+      "order": 7,
       "kind": "File",
       "label": "Superseded RAW-01 intake as first binding repair source",
       "location": "Repository",
@@ -104,8 +167,8 @@
       "proofBoundary": "RepositoryArchiveAtRepair"
     },
     {
-      "sourceId": "SRC005",
-      "order": 5,
+      "sourceId": "SRC008",
+      "order": 8,
       "kind": "File",
       "label": "Current Single review authorising bounded IR101 through IR103 repair",
       "location": "Repository",
@@ -125,8 +188,8 @@
       "proofBoundary": "RepositoryAtRepairAuthorization"
     },
     {
-      "sourceId": "SRC006",
-      "order": 6,
+      "sourceId": "SRC009",
+      "order": 9,
       "kind": "File",
       "label": "Readable RAW-01 review evidence for IR101 through IR103",
       "location": "Repository",
@@ -146,8 +209,8 @@
       "proofBoundary": "RepositoryAtRepairAuthorization"
     },
     {
-      "sourceId": "SRC007",
-      "order": 7,
+      "sourceId": "SRC010",
+      "order": 10,
       "kind": "File",
       "label": "Self-contained AOC programme source pack",
       "location": "Repository",
@@ -167,8 +230,8 @@
       "proofBoundary": "RepositoryAtRepair"
     },
     {
-      "sourceId": "SRC008",
-      "order": 8,
+      "sourceId": "SRC011",
+      "order": 11,
       "kind": "File",
       "label": "Historical Single review",
       "location": "Repository",
@@ -209,8 +272,8 @@
       "id": "IAD103",
       "status": "Answered",
       "question": "Which portable test framework contract applies to RAW-01?",
-      "answer": "Package A: use xUnit.net v3 with Microsoft Testing Platform v2, stable packages only, and the portable dotnet test invocation.",
-      "evidence": "Thorsten explicitly selected Package A for IAD103 in the current update authority on 2026-08-01."
+      "answer": "Use MSTest with Microsoft Testing Platform v2, stable packages only, and the portable dotnet test invocation on macOS, Linux, and Windows.",
+      "evidence": "docs/decisions/iad103-mstest-receipt.md records explicit current approval and supersedes the earlier xUnit framework choice."
     }
   ],
   "openDecisionIds": [],
@@ -226,10 +289,10 @@
   "promptState": "Enabled",
   "provenanceMode": "Supersession",
   "supersedes": {
-    "receiptPath": "specs/intake-authoring-operations/ac19ee85-58ec-4133-adfb-680082eeefa3/predecessor-receipt.json",
-    "targetNormalizedSha256": "7477f878dae704b23ca375ce78f2fb0a7dabad26eaedad86214fea8b9bdd5e62",
-    "archiveTargetPath": "specs/intake-authoring-archive/fbe82f90-1f0d-439b-bf2c-15b0dec8e605/ac19ee85-58ec-4133-adfb-680082eeefa3/target.txt",
-    "archiveReceiptPath": "specs/intake-authoring-archive/fbe82f90-1f0d-439b-bf2c-15b0dec8e605/ac19ee85-58ec-4133-adfb-680082eeefa3/receipt.json"
+    "receiptPath": "specs/intake-authoring-operations/ba38c832-282e-46ce-8935-ab71743f3a5a/predecessor-receipt.json",
+    "targetNormalizedSha256": "bff83798789bf565b4e0b679f467f6384dcf6820fda78fcaa4fff30d54a83820",
+    "archiveTargetPath": "specs/intake-authoring-archive/fbe82f90-1f0d-439b-bf2c-15b0dec8e605/ba38c832-282e-46ce-8935-ab71743f3a5a/target.txt",
+    "archiveReceiptPath": "specs/intake-authoring-archive/fbe82f90-1f0d-439b-bf2c-15b0dec8e605/ba38c832-282e-46ce-8935-ab71743f3a5a/receipt.json"
   },
   "legacyAdoption": {
     "evidenceType": "N/A",
@@ -237,7 +300,7 @@
     "priorTargetNormalizedSha256": "N/A"
   },
   "updateAuthorized": true,
-  "updateAuthorityEvidence": "The user explicitly approved the bounded RAW-01 intake update to .NET 11 and C# 15, rebinding the active RAW series, and a separate RAW-01 Single review before Specify.",
+  "updateAuthorityEvidence": "The user explicitly approved the local MSTest and MTP v2 contract update for RAW-01 and feature 005, the active RAW source and series bindings, and validation. Excludes META-LH-02 and its historical evidence, implementation, and delivery.",
   "series": {
     "seriesId": "88f6c448-2a4f-4217-941b-7909d85d3b74",
     "manifestPath": "specs/intake-series/aoc-raw-features/manifest.json",

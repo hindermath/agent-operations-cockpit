@@ -11,7 +11,7 @@
 - [x] Die Anforderungen beschreiben den fachlichen Nutzen und beobachtbare Ergebnisse für Lernende, Fachkräfte und nachgelagerte Verbraucher. / Requirements describe user value and observable outcomes for learners, practitioners and downstream consumers.
 - [x] Die Spezifikation erklärt Git-, Snapshot- und Zugriffsbegriffe bei der ersten Verwendung. / The specification explains Git, snapshot and access concepts on first use.
 - [x] Alle Pflichtabschnitte sind ausgefüllt. / All mandatory sections are complete.
-- [x] Die fachlichen Anforderungen geben keine Implementierungsstruktur oder API vor. JSON mit JSON Schema ist der geforderte Austauschvertrag. `net11.0`, C# 15, xUnit.net v3 und Microsoft Testing Platform v2 stehen als ausdrücklich beauftragte Vertragsgrenzen bei den Randbedingungen. / Domain requirements prescribe no implementation structure or API. JSON with JSON Schema is the required exchange contract. The expressly required framework, language and test platform appear in the constraints.
+- [x] Die fachlichen Anforderungen geben keine Implementierungsstruktur oder API vor. JSON mit JSON Schema ist der geforderte Austauschvertrag. `net11.0`, C# 15, MSTest und Microsoft Testing Platform v2 stehen als ausdrücklich beauftragte Vertragsgrenzen bei den Randbedingungen. / Domain requirements prescribe no implementation structure or API. JSON with JSON Schema is the required exchange contract. The expressly required framework, language and test platform appear in the constraints.
 
 ## Anforderungen und Abnahme / Requirements and acceptance
 

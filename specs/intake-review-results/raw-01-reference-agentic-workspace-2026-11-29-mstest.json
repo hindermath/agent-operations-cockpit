@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.1",
+  "reviewId": "163ae0b2-cee3-4d68-9377-5173a97f3ae3",
+  "mode": "Single",
+  "status": "Ready",
+  "policy": "aoc-bilingual-requirements",
+  "reviewedAt": "2026-11-29T14:14:13Z",
+  "repository": {
+    "root": ".",
+    "head": "f8c5178d470e612971e7f84d9ef593b492f9b41b"
+  },
+  "requestEvidence": {
+    "path": "specs/intake-review-requests/raw-01-reference-agentic-workspace-2026-11-29-mstest.json",
+    "normalizedSha256": "81a8be9965c81f40dc65b2da6c0a64a8ec5761beefd9ba450ba49b20d010caec"
+  },
+  "targets": [
+    {
+      "path": "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md",
+      "role": "Primary",
+      "normalizedSha256": "027f226cf7fb63f3ac5fcc2f089ada4339452274932f270854c3d7e904098554",
+      "gitBlob": "N/A"
+    }
+  ],
+  "findings": [],
+  "questions": [],
+  "acceptedRisks": [],
+  "operatorExceptions": [],
+  "coverage": {
+    "individual": [
+      "requirements/intakes/active/Lastenheft_RAW-01-Reference-Agentic-Workspace.md"
+    ],
+    "series": [],
+    "workers": []
+  },
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "supersedes": "c062d94c-272b-4beb-ad67-4fe81279b73d"
+}

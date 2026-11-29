@@ -13,6 +13,14 @@ git diff --check
 
 ## Geplante Prüfung nach Scaffold und Umsetzung / Planned verification after scaffold and implementation
 
+DE: Vor dem Scaffold prüft T004 `MSTest.Sdk` und MTP v2 in einem temporären Projekt.
+Ein Test muss im MTP-Modus bestehen; ein absichtlich fehlschlagender Test muss
+einen Fehlercode liefern. Paketübernahme erst nach AC-009.
+
+EN: Before scaffolding, T004 probes `MSTest.Sdk` and MTP v2 in a temporary project.
+One test must pass in MTP mode; an intentionally failing test must return a
+nonzero exit code. Adopt packages only after AC-009.
+
 DE: Zuerst auf macOS in einem temporären Fixture-Bereich ausführen. Ein Fixture ist vorbereiteter Testbestand mit bekannter Erwartung. Die Fixtures legen drei gelistete Kopien, eine ungelistete Kopie und Testwerkzeuge an. Alle expliziten Wurzeln liegen im temporären Bereich. Fixture-Aufbau und Messung von Discovery sind getrennt. Die Befehle nutzen die nach DEC-T02 freigegebene Solution.
 
 EN: Start on macOS using a temporary fixture area. A fixture is prepared test data with a known expected result. Create three listed copies, an unlisted copy and test tools. Keep all explicit roots under the temporary area. Separate fixture setup from measurement of discovery. The commands use the solution approved under DEC-T02.

@@ -1,28 +1,28 @@
 {
   "schemaVersion": "1.0",
   "documentType": "IntakeSeriesReceipt",
-  "receiptId": "e26287c2-9432-4790-a2e5-7a26e89e2650",
+  "receiptId": "328fc9f8-6145-4bd3-a1e9-2ba1020fb0d8",
   "seriesId": "88f6c448-2a4f-4217-941b-7909d85d3b74",
   "generator": {
     "preset": "intake-sequencing-governance",
     "version": "0.2.14"
   },
-  "createdAt": "2026-11-27T18:10:59Z",
+  "createdAt": "2026-11-29T14:14:13Z",
   "operation": {
-    "operationId": "c71fc869-154b-43ee-b05e-90122b22443d",
+    "operationId": "8cb132f5-ad47-4ee6-bb0f-bf6e5cea0dae",
     "type": "Update",
-    "authorityEvidence": "The user explicitly approved the bounded RAW-01 intake update to .NET 11 and C# 15, rebinding the active RAW series, and a separate RAW-01 Single review before Specify."
+    "authorityEvidence": "The user explicitly approved the local MSTest and MTP v2 contract update for RAW-01 and feature 005, the active RAW source and series bindings, and validation. Excludes META-LH-02 and its historical evidence, implementation, and delivery."
   },
   "status": "Ready",
   "manifest": {
     "path": "specs/intake-series/aoc-raw-features/manifest.json",
-    "normalizedSha256": "8eb74970eb2d63a02c8157d563d375aaca662bd5da799a6f603bfae9316698fc"
+    "normalizedSha256": "3007e5ff5e67ae251635fd330b357ebb3a7efb606a1137dbdbfe50e3ecd1b943"
   },
   "supersedes": {
-    "receiptPath": "specs/intake-series-archive/88f6c448-2a4f-4217-941b-7909d85d3b74/c71fc869-154b-43ee-b05e-90122b22443d/receipt.json",
-    "receiptNormalizedSha256": "f743e2abfaac3ebcdb8bf876e241f52970e32ae481f9d3e5e04e3d7ce1767492",
-    "manifestArchivePath": "specs/intake-series-archive/88f6c448-2a4f-4217-941b-7909d85d3b74/c71fc869-154b-43ee-b05e-90122b22443d/manifest.json",
-    "manifestArchiveSha256": "b44d42c40b0ddc26ed838b88c3b2aeed5f94c3c424176cd8a0ef242b4cb82001"
+    "receiptPath": "specs/intake-series-archive/88f6c448-2a4f-4217-941b-7909d85d3b74/8cb132f5-ad47-4ee6-bb0f-bf6e5cea0dae/receipt.json",
+    "receiptNormalizedSha256": "f92b5cb8ce791b7ba5d4ba1aa765575fbd2ff2e8a0dc24e9b2b7c85dd758b8c7",
+    "manifestArchivePath": "specs/intake-series-archive/88f6c448-2a4f-4217-941b-7909d85d3b74/8cb132f5-ad47-4ee6-bb0f-bf6e5cea0dae/manifest.json",
+    "manifestArchiveSha256": "8eb74970eb2d63a02c8157d563d375aaca662bd5da799a6f603bfae9316698fc"
   },
   "tombstone": {
     "path": "N/A",
