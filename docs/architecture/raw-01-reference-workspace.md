@@ -37,6 +37,37 @@ volume. Windows uses relative NT handles, rejects reparse points and checks
 volume and file ID. Before reading bytes, check file type, size and link
 count. The read interfaces have no write or process operation.
 
+### Linux/ARM64: Verzeichnis-Flag / Directory flag
+
+**DE:** Der Fehler am Stand `1d5d9e7` lag am architekturabhängigen
+Dateiflag: `0x10000` ist auf Linux/x64 `O_DIRECTORY`, auf Linux/ARM64
+jedoch `O_DIRECT`. Der C#-Vergleich mit unveränderter P/Invoke-Signatur
+lieferte mit dem alten Flag `EINVAL`; allein der Wechsel auf `0x4000`
+(`O_DIRECTORY` auf ARM64) ließ denselben Zugriff gelingen. Der Linux-Adapter
+verwendet das zur Prozessarchitektur passende Flag beim Öffnen, Auflisten
+und Prüfen der erlaubten Flags. Pfad-, Link-, Mount- und Schreibgrenzen
+bleiben unverändert. Kein eigener C-Code und keine neue native Bibliothek.
+
+**EN:** At revision `1d5d9e7`, the code used an architecture-specific
+file flag incorrectly: `0x10000` is `O_DIRECTORY` on Linux/x64 but
+`O_DIRECT` on Linux/ARM64. With the same P/Invoke signature, the C# probe
+returned `EINVAL` with the old flag. Changing only that value to ARM64's
+`O_DIRECTORY` (`0x4000`) made the same call succeed. The adapter now uses
+the process architecture's flag when opening, listing and validating flags.
+Path, link, mount and write boundaries remain in place. No project C code or
+new native library was added.
+
+DE: Lokaler Nachweis am 11.12.2026 unter Linux/ARM64, glibc 2.43,
+.NET SDK 11.0.100: 34 bestehende Produkttests und eine neue Regression
+bestanden. Die Regression prüft das zulässige Verzeichnis und weist
+Datei- und Elternpfade ab. Der Nachweis gilt nur für die geprüfte Plattform
+und den lokalen Änderungsstand. Dokumentationsauswirkung: `UpdateRequired`.
+
+EN: Local verification on 2026-12-11 under Linux/ARM64, glibc 2.43 and
+.NET SDK 11.0.100: all 34 existing product tests and one new regression passed.
+The regression accepts a valid directory and rejects file and parent paths.
+This result covers only the tested platform and the local changes.
+
 DE: Die Betriebssystemschnittstellen bestanden die definierten Fälle
 auf macOS, Linux und Windows. Die CLI ist kein atomarer Snapshot und kein vollständiger
 Ersatz für Git-Status. Gepackte Git-Objekte, alternative Objektquellen,
