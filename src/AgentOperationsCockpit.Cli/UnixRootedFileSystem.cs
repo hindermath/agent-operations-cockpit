@@ -12,7 +12,10 @@ internal sealed class UnixRootedFileSystem(ReadCounts? counts) : IRootedFileSyst
     private static readonly UTF8Encoding Utf8 = new(false, true);
     private const int DarwinNoLinks = 0x20000000, DarwinDirectory = 0x100000,
         DarwinCloseOnExec = 0x1000000, DarwinNonBlocking = 4, DarwinEventOnly = 0x8000;
-    private const int LinuxPath = 0x200000, LinuxDirectory = 0x10000, LinuxCloseOnExec = 0x80000;
+    private const int LinuxPath = 0x200000, LinuxCloseOnExec = 0x80000;
+    // Linux ARM64 uses the ARM open-flag ABI: x64's O_DIRECTORY is O_DIRECT on ARM64.
+    private static readonly int LinuxDirectory =
+        RuntimeInformation.ProcessArchitecture == Architecture.Arm64 ? 0x4000 : 0x10000;
     private const ulong NoMounts = 1, NoMagicLinks = 2, NoLinks = 4, Beneath = 8;
 
     public ReadResult<OpenedEntry> OpenRoot(string absolutePath)

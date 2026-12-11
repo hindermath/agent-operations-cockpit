@@ -9,6 +9,23 @@ namespace AgentOperationsCockpit.Tests;
 public sealed class ReadBoundaryTests
 {
     [TestMethod]
+    public void DirectoryOpenAdmitsFixtureAndRejectsNonDirectoryRoots()
+    {
+        using var fixture = new LocalFixture();
+        var counts = new ReadCounts();
+        var boundary = new WorkspaceReadBoundary(counts);
+        var root = fixture.Grant(boundary, "work");
+        var file = Path.Combine(root.Path, "not-a-directory");
+        File.WriteAllText(file, "synthetic fixture");
+
+        Assert.AreEqual(AccessResult.Present, boundary.List(root, "").Status);
+        Assert.AreEqual(AccessResult.Denied, boundary.IdentifyRoot(file).Status);
+        Assert.AreEqual(AccessResult.Denied, boundary.List(root, "..").Status);
+        Assert.AreEqual(0, counts.WritableOpenAttempts);
+        Assert.AreEqual(0, counts.MetadataByteReads);
+    }
+
+    [TestMethod]
     public void SecondRootIsExplicitAndPrivateFilesAreNotMetadata()
     {
         using var fixture = new LocalFixture();
