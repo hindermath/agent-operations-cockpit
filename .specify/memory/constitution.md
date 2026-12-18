@@ -1,3 +1,6 @@
+<!-- fleet-propagation:2026-12 -->
+<!-- 1.24.0 to 1.25.0. DE: Gemeinsame Sicherheitsregeln, 28 Projektumgebungen und 15 Presets.
+EN: Shared security rules, 28 project environments and 15 presets. Local addenda retained. -->
 <!--
 Sync Impact Report / Sync-Auswirkungsbericht
 Version change / Versionswechsel: 1.23.0 -> 1.24.0 (minor: AOC product test baseline).
@@ -34,7 +37,7 @@ DE: Der Bericht wird gespeichert und nach jedem Lauf sichtbar ausgegeben;
 EN: The report is saved and shown after every run; efficiency guardrails do not
   weaken mandatory gates.
 -->
-# Constitution v1.24.0
+# Constitution v1.25.0
 
 # home-baseline Constitution
 
@@ -947,11 +950,14 @@ project context.
 
 | Level-2 Project | Runtime / Language | Build & Test Baseline | Docs / A11Y Baseline | Statistics Baseline | Agent Surfaces |
 |---|---|---|---|---|---|
-| `RiderProjects/AgentOperationsCockpit` | Python 3.9+ Standardbibliothek; Bash 5+/PowerShell Core 7+ Governance-Skripte; Produkt: plattformneutrales .NET 11 und C# 15. / Python standard library and paired governance scripts; product: platform-neutral .NET 11 and C# 15. | Bestehende Python `unittest`-Tests (z. B. `specs/003-authoring-contract/contracts/test_validate_authoring_contract.py`, `scripts/tests/test_home_sync_files.py`) und gepaarte native Bash-/PowerShell-Validierung einschließlich Sequencing-Suite; bestehende GitHub-Workflow-Matrix. Produkttests verwenden MSTest mit Microsoft Testing Platform v2 und `dotnet test` auf macOS, Linux und Windows. Die Runner-Auswahl gilt nur für Produkttests; Maintenance-TUI bleibt bei MSTest/VSTest. / Existing unittest, paired native validation and sequencing suites, and workflow matrix. Product tests use MSTest with Microsoft Testing Platform v2 and dotnet test on macOS, Linux and Windows. Runner selection is product-only; maintenance TUI retains MSTest/VSTest. | `docs/` und CLI: DE-first/EN-second, CEFR B2, WCAG 2.2 AA soweit anwendbar; Homogeneity, Help-/Manpage- und semantische A11Y-Prüfung. / Docs and CLI with paired language, B2 and applicable AA review. | Manuell `80`, Thorsten-Solo `125` Zeilen/Arbeitstag; Profil 2, Methodik v2, `docs/project-statistics.config.json` und bestehende Renderer. / Manual 80, solo 125 lines/workday; Profile 2 and methodology v2. | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.github/agents/copilot-instructions.md`, Spec-Kit surfaces (`.agents/skills/`, `.specify/`, generated commands/prompts) |
 | `C64Projects/cc65` | C/C89-oriented host tools, 6502 assembler/runtime libraries, C64 and 8-bit target support | GNU `make`; `make`, `make test`, `make check`, `make checkstyle`, `make -C targettest SYS=c64` | `doc/`, `samples/`, generated `html/`; DE-first/EN-second additions where local scope allows; no color-only meaning | Manual conservative `80` lines/workday; no C# default unless a justified Thorsten-Solo baseline is documented | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, Spec-Kit command/prompt surfaces |
+| `CLionProjects/tvision` | C++14 Turbo Vision framework and library preserving Borland-compatible APIs across Unix, Windows, and DOS targets | `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DTV_BUILD_TESTS=ON`; `cmake --build build` builds the library, examples, and GoogleTest run target | Preserve the upstream English README and examples; local governance additions are DE-first/EN-second where scope permits; terminal interactions remain keyboard- and text-usable with no color-only meaning | Manual conservative `80`; a project-specific C++ Thorsten-Solo baseline MUST be documented before acceleration claims | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, Spec-Kit command/prompt surfaces |
 | `container-images/absdd-image-sandbox` | Python helper scripts plus Bash/PowerShell automation for a Docker/Podman Compose agent-sandbox image | `podman compose config --no-interpolate`; `podman compose build --pull`; `podman compose up -d`; `uvx pre-commit run --all-files`; SBOM scripts under `scripts/` | README, compliance plan, `docs/security/`, audit-log guidance, SBOM notes, and CLI output remain text-first and WCAG 2.2 AA-oriented where applicable | Manual conservative `80`; no C#/.NET default | `AGENTS.md`, `COMPLIANCE-PLAN_RL-SE-001.md`, `.gitlab/` review surfaces, container/security docs, and local hook surfaces |
+| `DataGripProjects/InventarDb` | Database/schema artefacts with C#/.NET Framework integration context where documented | Repository-specific DataGrip/database validation plus homogeneity checks after agent-guidance changes | SQL, documentation, generated templates, and reports remain text-first, bilingual where user-facing, and WCAG 2.2 AA-oriented where applicable | Manual conservative `80` lines/workday; C#/.NET integration work uses `125` lines/workday unless justified otherwise | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, Spec-Kit surfaces |
+| `RiderProjects/AgentOperationsCockpit` | .NET 10 / C# 14 target for the public Agent Operations Cockpit; currently a requirements and governance scaffold without an approved product solution | Until the product scaffold exists: intake, series, review, receipt, public-readiness, and homogeneity validation; then `dotnet restore/build/test` on the single approved solution | Requirements, Spec-Kit artefacts, and user/developer documentation remain DE-first/EN-second at CEFR B2 and follow WCAG 2.2 AA where applicable | Manual conservative `80`; C#/.NET Thorsten-Solo `125` lines/workday unless the repo documents a justified deviation | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.agents/`, `.claude/`, `.opencode/`, and Spec-Kit surfaces |
 | `RiderProjects/InventarWorkerService` | .NET 10 / C# 14 multi-project inventory solution: worker/API, harvester, Terminal UI, shared libraries, SQLite/MongoDB/PostgreSQL | `dotnet restore/build/test` on `InventarWorkerService.sln`; MSTest unit/integration tests; Playwright setup when required | DocFX output and learner-facing docs require text-oriented A11Y review; generated `api/` and `_site/` remain build artefacts | Manual conservative `80`; repo-specific Thorsten-Solo `100` lines/workday unless all agent files change it | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, Spec-Kit surfaces |
 | `RiderProjects/TinyCalc` | .NET 10 / C# spreadsheet and Terminal.Gui TUI port; Pascal reference artefacts for behaviour parity | `dotnet restore/build/test MicroCalc.sln`; xUnit suites; non-interactive TUI smoke mode | DocFX changes require text-oriented A11Y smoke review; documentation and didactic comments stay DE-first/EN-second at CEFR B2 | Manual conservative `80`; Thorsten-Solo `125` lines/workday for this Pascal-derived C#/.NET port | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, Spec-Kit surfaces |
+| `RiderProjects/Show-CommandTui400` | Concept-stage PowerShell 7 terminal command prompting; macOS/Linux/Windows; managed C#14 (MSL for own code), host .NET10/net10.0, Terminal.Gui2.5.0 explicit dotnet driver, minimum PowerShell7.6.4; native/runtime trust boundaries separate | Until product scaffold exists: secret scan, homogeneity, exact preset-matrix validation, statistics renderer and PowerShell analysis; product build/test commands remain open | DE-first/EN-second product docs, intakes and shared guidance at approximately CEFR B2; explain terms on first use; keyboard, screenreader, Braille/text access and WCAG 2.2 AA where applicable | Conservative `80`; Thorsten-Solo `125` after evidenced C# selection; delivery density is no time/quality measure | Five synchronized agent-guidance files; agy, opencode, claude, copilot, codex; canonical fifteen-preset profile; no implementation authority from setup |
 | `RiderProjects/TinyPl0` | .NET 10 / C# 14 compiler, VM, CLI, and Terminal.Gui IDE for PL/0 | `dotnet restore/build/test`; coverage collection; `scripts/update-golden-code.sh` for intentional compiler-output changes | Learner-facing compiler docs, examples, generated API docs, and IDE flows follow DE-first/EN-second and WCAG 2.2 AA-oriented review | Manual conservative `80`; C#/.NET Thorsten-Solo `125` unless all agent files justify a deviation | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.codex` prompt/rule surfaces, Spec-Kit surfaces; `.codex` credentials/logs/history/SQLite state are forbidden |
 | `RiderProjects/TuiVision` | .NET 10 / C# terminal UI framework and Turbo Vision port: framework libraries, managed console driver, compatibility, controls, serialization, examples | `dotnet restore/build/test`; MSTest suites; Coverlet coverage gates for core assemblies; `dotnet format` where configured | DocFX regeneration requires Playwright + axe and lynx-oriented A11Y smoke review for generated documentation | Manual conservative `80`; C#/.NET Thorsten-Solo `125` unless all agent files justify a deviation | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.github/agents/copilot-instructions.md`, Spec-Kit surfaces |
 | `SecureCaseTrackerProjects/SecureCaseTracker-CSharp` | C#/.NET SecureCaseTracker language implementation target; currently Spec-Kit/security documentation scaffold | Until runtime scaffold exists: Spec-Kit/GSDB docs review; then `dotnet restore/build/test` on the project solution | `docs/security/`, Spec-Kit artefacts, and user-facing docs remain DE-first/EN-second and WCAG 2.2 AA-oriented where applicable | Manual conservative `80`; C#/.NET Thorsten-Solo `125` unless the repo documents a justified deviation | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.opencode/command/`, Spec-Kit surfaces |
@@ -1045,19 +1051,40 @@ workspace family consists of:
 
 | Preset | Version | Priority | Scope |
 |---|---:|---:|---|
-| `security-governance` | `v0.6.1` | `10` | secure development, MSL, language-specific secure coding, SSDF, ASVS, SBOM/VEX/SLSA, AI-SBOM, CRA/regulatory applicability |
-| `architecture-governance` | `v0.5.1` | `20` | secure architecture, STRIDE/CAPEC, Zero Trust, SAMM, S-ADR, BSI C3A cloud autonomy, BSI C5 cloud assurance |
-| `isaqb-architecture-governance` | `v0.2.1` | `30` | general iSAQB/arc42 architecture governance |
-| `a11y-governance` | `v0.4.2` | `40` | WCAG 2.2 AA, bilingual DE/EN, CEFR B2, inclusive artefacts, didactic inline-code-comment review |
-| `cross-platform-governance` | `v0.2.1` | `50` | Bash/PowerShell parity, macOS/Linux/Windows script governance |
-| `agent-parity-governance` | `v0.4.1` | `60` | synchronized agent guidance, fleet-completion evidence, and agent-neutral Spec-Kit model routing |
-| `autonomous-run-governance` | `v0.4.4` | `70` | permission-bounded delivery plus optional policy-driven intake gate |
-| `parallel-autonomous-run-governance` | `v0.2.4` | `80` | isolated bounded campaigns plus optional schema-1.2 campaign intake gate |
+| `constitution-governance` | `v0.1.5` | `5` | constitution creation, review and updates with trusted parent provenance |
+| `security-governance` | `v0.7.5` | `10` | secure development, MSL, language-specific secure coding, SSDF, ASVS, SBOM/VEX/SLSA, AI-SBOM, CRA/regulatory applicability |
+| `secure-development-assurance-governance` | `v0.1.11` | `15` | source-bound security evidence and review gates |
+| `architecture-governance` | `v0.6.6` | `20` | secure architecture, STRIDE/CAPEC, Zero Trust, SAMM, S-ADR, BSI C3A cloud autonomy, BSI C5 cloud assurance |
+| `isaqb-architecture-governance` | `v0.2.6` | `30` | general iSAQB/arc42 architecture governance |
+| `a11y-governance` | `v0.4.7` | `40` | WCAG 2.2 AA, bilingual DE/EN, CEFR B2, inclusive artefacts, didactic inline-code-comment review |
+| `cross-platform-governance` | `v0.2.6` | `50` | Bash/PowerShell parity, macOS/Linux/Windows script governance |
+| `agent-parity-governance` | `v0.4.6` | `60` | synchronized agent guidance, fleet-completion evidence, and agent-neutral Spec-Kit model routing |
+| `model-routing-governance` | `v0.2.9` | `61` | local model discovery and role mapping |
+| `intake-authoring-governance` | `v0.3.14` | `64` | bounded intake creation and maintenance |
+| `intake-review-governance` | `v0.2.9` | `65` | intake review and acceptance gates |
+| `intake-sequencing-governance` | `v0.2.14` | `66` | intake ordering and dependencies |
+| `autonomous-run-governance` | `v0.4.12` | `70` | permission-bounded delivery plus optional policy-driven intake gate |
+| `parallel-autonomous-run-governance` | `v0.2.13` | `80` | isolated bounded campaigns plus optional schema-1.2 campaign intake gate |
+| `project-statistics-governance` | `v0.1.5` | `90` | reproducible project statistics |
+
+Architecture v0.6.6 separates C5 Type 1 point-in-time evidence from Type 2
+period effectiveness and Unknown. Its C3A v1.0 index retains all 30 groups,
+exact selected C/AC IDs and SI interpretation; missing evidence is Open.
+It records external assurance, not an audit or certification.
+
+The coordinated Intake validators share the same configuration contract:
+Active with an Active member may have no additional Eligible candidate (N/A);
+Ready still needs exactly one. Empty Idle requires no targets, roots or
+dependencies; DirectoryStrict additionally requires an empty active inventory.
+Nested Git checkouts own their index; ordinary duplicates remain blocked.
+Historical evidence is preserved; installation grants no execution authority.
 
 `intake-authoring-governance` v0.3.14 at priority `64`,
 `intake-review-governance` v0.2.9 at priority `65`, and
-`intake-sequencing-governance` v0.2.14 at priority `66` are optional presets,
-not part of the standard eight. Authoring creates exactly one Markdown intake and
+`intake-sequencing-governance` v0.2.14 at priority `66` are installed on canonical targets. Model Routing discovers harness capabilities
+locally and binds stable roles to an explicitly selected model without
+committing machine-specific model names. Unknown or ambiguous mappings fail
+closed. Authoring creates exactly one Markdown intake and
 one normalized-hash-bound receipt from explicitly named ordered UTF-8 sources.
 It asks at most five material questions per pass, protects existing targets,
 uses `LocalImplementation` when remote authority is absent, and starts no
@@ -1075,17 +1102,21 @@ roles, order, roots, edge references, predecessor coverage, and acyclicity are
 validated together. Ambiguous predecessor relations produce
 `NeedsClarification` and MUST NOT be guessed.
 
-The managed Thorsten fleet selects all three optional presets through registry
-profile `intake-sequencing-eleven-governance-presets`. The compatible
-`intake-review-nine-governance-presets` and
-`intake-authoring-ten-governance-presets` profiles remain available but MUST
-NOT replace the eleven-preset fleet profile. These fleet-local choices do not
-change the public eight-preset default. A registry `defaultPresetProfile` is
-inherited by newly registered fleet repositories.
+DE: Level 0 und die kanonischen Level-1/2-Ziele verwenden verbindlich
+`constitution-fifteen-governance-presets`. Neue Ziele erben dieses Profil.
+Die Klasse `preset` ist ausgenommen. Ältere Profile bleiben für historische
+Prüfungen verfügbar. Auf Level 1/2 benötigen Verfassungsbefehle einen
+vertrauenswürdigen Level-0-Quellklon.
+
+EN: Level 0 and canonical Level 1/2 targets MUST use
+`constitution-fifteen-governance-presets`. New targets inherit this profile.
+Exclude the `preset` class. Older profiles remain available for historical
+verification. Constitution commands on Levels 1/2 require a trusted
+Level 0 source checkout.
 Learning-series repositories may author and review intakes, but no learner
 Spec-Kit run starts without explicit authorization.
 
-`autonomous-run-governance` is installed as part of the mandatory eight-preset
+`autonomous-run-governance` is installed as part of the mandatory fifteen-preset
 governance matrix. Installation does not authorize an autonomous run.
 `LocalImplementation` is its safe default; installation grants no remote write, merge, bypass,
 cancellation, secret, or provider-administration authority.
@@ -1118,12 +1149,12 @@ disabled, or outdated Preset 7 MUST fail preflight before any worker starts.
 `requireAutonomousPreset: false` is limited to isolated internal fixtures and
 MUST NOT be documented or used as a production campaign mode.
 
-All eight governance presets MUST produce or require audit-ready Spec-Kit run evidence for applicable checks. Each relevant checkpoint records applicability as `Applicable`, `N/A`, or `Open` and implementation separately as `Fulfilled`, `Partly Fulfilled`, `Not Fulfilled`, or `Not Assessed`, plus rationale, evidence path, owner, reviewer, residual risk, re-evaluation trigger, and follow-up. `N/A` keeps implementation at `Not Assessed` and always needs a rationale.
+All fifteen governance presets MUST produce or require audit-ready Spec-Kit run evidence for applicable checks. Each relevant checkpoint records applicability as `Applicable`, `N/A`, or `Open` and implementation separately as `Fulfilled`, `Partly Fulfilled`, `Not Fulfilled`, or `Not Assessed`, plus rationale, evidence path, owner, reviewer, residual risk, re-evaluation trigger, and follow-up. `N/A` keeps implementation at `Not Assessed` and always needs a rationale.
 
 The central secure-development baseline is versioned by `docs/secure-development/baseline-manifest.json`. Its twelve individual checklists and 157 stable CL IDs are canonical; the compendium is generated and MUST pass `build-secure-development-docs.*` check mode. Reusable templates are separate from project evidence under `docs/security/secure-development/<date>-<scope>/`. Secure-development teaching starts with the first repository access and coding task and follows the year 1 to year 3 learning path. Registry-based baseline-only propagation MUST NOT modify Lastenhefte, project evidence, or start Spec Kit.
 
 The executable source of truth for preset installation is
-`scripts/config/spec-kit-governance-presets.json`. This constitution mirrors the
+`scripts/config/spec-kit-constitution-governance-presets.json`. This constitution mirrors the
 same preset IDs, versions, priorities, and scope for governance review. Any
 preset version or priority change MUST update the central matrix first, then the
 matching compact overview in `README.md`, `.specify/memory/constitution.md`, the
@@ -1131,20 +1162,15 @@ four agent guidance files, `scripts/templates/speckit-workflow-section.md`, and
 the matching agent templates under `scripts/templates/` in the same change.
 The deprecated compatibility matrix
 `scripts/config/spec-kit-autonomous-governance-presets.json` MUST remain
-identical to the canonical eight-preset matrix until it is removed in a later
+identical to the legacy eight-preset matrix `scripts/config/spec-kit-governance-presets.json` until it is removed in a later
 breaking cleanup.
 
-All eight presets are published as standalone repositories under
+All fifteen presets are published as standalone repositories under
 `https://github.com/hindermath/spec-kit-preset-*`. The original six have been
 listed in the `github/spec-kit` community preset catalog since 2026-05-04;
 `autonomous-run-governance` v0.2.2 was verified there on 2026-07-17.
-The current standalone releases are `autonomous-run-governance` v0.4.12,
-`parallel-autonomous-run-governance` v0.2.13, optional
-`intake-authoring-governance` v0.3.14, optional
-`intake-review-governance` v0.2.9, and optional
-`intake-sequencing-governance` v0.2.14. Registered Level-0, Level-1, and Level-2
-repositories with Spec Kit SHOULD install all eight presets from the central
-matrix unless the repository documents a narrow exception. Fleet evidence MUST
+The fifteen-preset matrix applies to all canonical fleet repositories.
+Fleet evidence MUST
 cover installation, exact matrix validation, commit, push, and remote
 synchronization for every target repository.
 
@@ -1156,6 +1182,10 @@ matrix with Authoring at `64` and Review at `65`. Repositories assigned
 eleven-preset matrix with Sequencing at `66`. Unknown profile names fail
 closed; selecting any profile installs governance but grants no authoring,
 review, execution, repair, remote, merge, or learner-run authority.
+Repositories assigned `model-routing-twelve-governance-presets` additionally
+install Model Routing at `61`. That preset may update only the machine-local,
+ignored routing profile after explicit authority; it never commits concrete
+provider model names or grants provider, execution, or delivery authority.
 
 Use `install-spec-kit-governance-presets.*` for normal installation so versions
 and priorities stay centralized in the matrix. Community catalog and direct
@@ -1165,12 +1195,19 @@ project policy. Do not commit `.specify/presets/.cache/`. Preset updates MUST be
 verified with `specify preset list`, at least one `specify preset info`, and
 where relevant `specify preset resolve`.
 
-Local working clones of the published preset repositories live under
-`~/SpecKitPresetProjects/`. Canonical scaffolds in this repository live under
-`specs/spec-kit-presets/` and `specs/spec-kit-preset-repos/`. Preset
-improvements SHOULD be made in the home-baseline scaffold first, propagated to
-the affected standalone preset repositories, committed, pushed, and smoke-tested
-via the GitHub ZIP URL before use in dependent projects. Preset-rule changes
+Die veroeffentlichten `hindermath/spec-kit-preset-*`-Repositories sind die
+alleinigen Produktquellen. Entwicklung erfolgt in ihren eigenen Git-Klonen
+unter `~/SpecKitPresetProjects/`; Home Baseline verwaltet Profile,
+Release-Bezuege und Projektintegrationen. Quellenbereinigung aendert keine
+bestehende Preset-Installation. Ueber weitere Verteilung des 13. Presets
+entscheidet Thorsten separat; auch Katalogaufnahme erteilt keine Rollout-Rechte.
+
+The published preset repositories are the sole product sources. Develop,
+test, and release changes in their own Git working clones under
+`~/SpecKitPresetProjects/`. Home Baseline maintains profiles, pinned release
+references, and project integrations. Source cleanup preserves all existing
+installations. Thorsten decides further distribution of the thirteenth preset
+separately; catalog acceptance does not authorise rollout. Preset-rule changes
 MUST review whether `constitution.md`, `.specify/memory/constitution.md`,
 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, and
 the relevant templates under `scripts/templates/` need matching updates.
@@ -1180,7 +1217,7 @@ Community/catalog coordination is tracked in `github/spec-kit#2362`.
 `.github/copilot-instructions.md` for per-agent operational guidance. This
 constitution is the authoritative policy layer above all agent-specific files.
 
-**Version**: 1.24.0 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-11-29
+**Version**: 1.25.0 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-18
 
 <!-- EN: constitution.md placeholder
 [DE-Zusammenfassung: constitution.md beschreibt die Prinzipien und Standards für alle home-baseline Workspaces.]

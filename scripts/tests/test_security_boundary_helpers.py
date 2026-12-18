@@ -1147,14 +1147,18 @@ class SecurityBoundaryHelpersTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             project_root = LIBRARY.parent.parent
-            examples = (
+            teaching_docs = (
                 "docs/secure-development/mitgeltende-dokumente/Leitlinie_Sichere-Programmierung.md",
                 "docs/secure-development/checklisten/CL_09_KI-Codeerzeugung.md",
                 "docs/secure-development/Checklistensammelband_Sichere-Entwicklung.md",
+            )
+            # GSDB 3.4.4 removed the sample findings. Only the two unchanged
+            # test artifacts still trigger Gitleaks and require exact digests.
+            reviewed_examples = (
                 "specs/004-series-eligibility/phase-results/us1-tests.json",
                 "specs/004-series-eligibility/phase-results/us2-tests.json",
             )
-            for relative in examples:
+            for relative in (*teaching_docs, *reviewed_examples):
                 target = root / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(project_root / relative, target)
@@ -1169,10 +1173,17 @@ class SecurityBoundaryHelpersTests(unittest.TestCase):
             rejected = subprocess.run(command, capture_output=True, text=True)
             self.assertNotEqual(rejected.returncode, 0, rejected.stdout)
             extra.unlink()
-            reviewed = root / examples[0]
-            reviewed.write_text(reviewed.read_text(encoding="utf-8") + "\nChanged\n", encoding="utf-8")
-            changed = subprocess.run(command, capture_output=True, text=True)
-            self.assertNotEqual(changed.returncode, 0, changed.stdout)
+            for relative in reviewed_examples:
+                with self.subTest(reviewed=relative):
+                    reviewed = root / relative
+                    original = reviewed.read_bytes()
+                    try:
+                        reviewed.write_bytes(original + b"\nChanged\n")
+                        changed = subprocess.run(command, capture_output=True, text=True)
+                        self.assertEqual(changed.returncode, 1, changed.stdout)
+                        self.assertIn("gitleaks reported a secret", changed.stderr)
+                    finally:
+                        reviewed.write_bytes(original)
 
     @unittest.skipIf(os.name == "nt", "Bash archive fixture requires POSIX")
     @unittest.skipUnless(shutil.which("bash") and shutil.which("shasum"), "Bash checksum check requires shasum")
