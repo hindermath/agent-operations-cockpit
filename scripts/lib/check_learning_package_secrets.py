@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Require Gitleaks and accept only byte-identical, reviewed teaching examples."""
+"""Require Gitleaks and accept only byte-identical, reviewed test fixtures."""
 
 from __future__ import annotations
 
@@ -12,15 +12,9 @@ import sys
 import tempfile
 
 
-# These exact files contain reviewed instructional and fixture false positives.
+# These exact files contain reviewed fixture false positives.
 # Any edit, different location, rule, or new finding must fail for review.
 REVIEWED_EXAMPLES = {
-    ("docs/secure-development/mitgeltende-dokumente/Leitlinie_Sichere-Programmierung.md", "generic-api-key", 38):
-        "37d095a65fa498e170cf6a0e21e303a5ad1d5cdd09b3275b8c8e8fff3cb3d805",
-    ("docs/secure-development/checklisten/CL_09_KI-Codeerzeugung.md", "private-key", 694):
-        "071ed93b5c2bcdfa585f54e7c5386db8cc265d92c6b0bc018ed77d0adfabb766",
-    ("docs/secure-development/Checklistensammelband_Sichere-Entwicklung.md", "private-key", 10081):
-        "ac4ebb80a4954db060074762f99c211930a347bec965902dc08becf608aa0b69",
     ("specs/004-series-eligibility/phase-results/us1-tests.json", "generic-api-key", 185):
         "a65a9d4d3b6b820a4591e1801b05c50b7d0affe912c2ab899450b3a6539afa15",
     ("specs/004-series-eligibility/phase-results/us1-tests.json", "generic-api-key", 195):
