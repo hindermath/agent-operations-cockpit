@@ -29,12 +29,12 @@ adapters are not part of RAW-01.*
 ## Zielgruppe und Barrierefreiheit / Audience and accessibility
 
 AOC ist ein nichtproduktives, nichtkommerzielles Ausbildungs- und
-Referenzprojekt. Die optionale 13-Preset-Installation und ihre technische
+Referenzprojekt. Die frühere 13-Preset-Installation und ihre technische
 Prüfgrenze stehen im [Assurance-v0.1.3-Feldbericht](docs/maintenance/secure-development-assurance-v013-field-test.md).
 Sie startet keinen Produktlauf und ersetzt keine menschliche Freigabe.
 
 *AOC is a non-production, non-commercial educational/reference project.
-The linked report documents the optional thirteen-preset profile and its
+The linked report documents the earlier thirteen-preset profile and its
 technical proof boundary; installation starts no product run and grants no
 human approval.*
 
@@ -210,11 +210,27 @@ rules explain accessible intake diagrams and evidence-based feature reports.
 ## Statistik-Preset / Statistics preset
 
 Reproduzierbare Projekttransparenz: [Statistik-Kontext und Bedienung](docs/project-statistics/README.md).
-Das optionale 14er-Profil ergaenzt Statistik v0.1.0; die bisherigen 13 Presets
+Das 15er-Profil enthält Statistik v0.1.5 und Constitution Governance v0.1.5. Die bisherigen 13 Presets
 und die [kanonische Profil-2-Statistik](docs/project-statistics.md) bleiben erhalten.
 [Rollout-Nachweis](docs/maintenance/project-statistics-rollout-v010.md).
 Installation startet keinen Produktlauf und erteilt keine Freigabe.
 
 Reproducible project transparency: use the linked context and operating guide.
-The optional profile adds statistics v0.1.0 and preserves the previous presets
+The fifteen-preset profile includes statistics v0.1.5 and Constitution Governance v0.1.5. It preserves the previous presets
 and legacy statistics. Installation does not authorize product execution or acceptance.
+
+<!-- fleet-standard-2026-12 -->
+## Spec-Kit-Governance-Presets / Spec Kit Governance Presets
+
+DE: Das verbindliche Profil `constitution-fifteen-governance-presets`
+enthält 15 Presets. [Die Projektverfassung](constitution.md) nennt die
+Versionen und Prioritäten. Prüfe den lokalen Stand mit `specify preset list`.
+Frühere Pilotberichte dokumentieren den damaligen Stand. Eine Installation
+startet keinen autonomen Lauf und erteilt keine Freigabe.
+
+EN: The required `constitution-fifteen-governance-presets` profile contains
+15 presets. The [project constitution](constitution.md) lists versions and
+priorities. Check the local installation with `specify preset list`.
+Earlier pilot reports describe their historical state. Installation starts
+no autonomous run and grants no approval.
+<!-- /fleet-standard-2026-12 -->
