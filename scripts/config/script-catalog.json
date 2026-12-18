@@ -1,7 +1,7 @@
 {
   "$schema": "./script-catalog.schema.json",
   "schemaVersion": 1,
-  "updated": "2026-07-28",
+  "updated": "2026-12-18",
   "canonicalRoot": "scripts",
   "categories": [
     {
@@ -24,7 +24,7 @@
       "id": "governance",
       "titleDe": "Governance und Spec Kit",
       "titleEn": "Governance and Spec Kit",
-      "patterns": ["install-spec-kit-*", "resolve-model-routing.*", "update-spec-kit.*", "sync-constitution.*", "register-level2-*", "check-gsdb-*", "validate-aoc-raw-review-gate.py", "adapters/*"],
+      "patterns": ["install-spec-kit-*", "resolve-model-routing.*", "resolve-model-routing-runner.ps1", "update-spec-kit.*", "sync-constitution.*", "register-level2-*", "check-gsdb-*", "validate-aoc-raw-review-gate.py", "adapters/*"],
       "purposeDe": "Installiert und prueft Spec-Kit-, Constitution- und Repository-Governance.",
       "purposeEn": "Installs and checks Spec Kit, constitution, and repository governance."
     },
