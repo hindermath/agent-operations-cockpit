@@ -1,5 +1,14 @@
 # Agent Operations Cockpit
 
+[Deutscher Lernweg](docs/lernweg.md) · [English introduction](README.en.md)
+
+Das Cockpit kann für eine freigegebene Arbeitsumgebung eine Momentaufnahme erstellen. Prüfe mit einer leeren Anfrage, wie der Befehl eine fehlende Beschreibung erkennt. `{}` ist ein leeres Objekt im Textformat JSON.
+
+**Dein Einstieg ab dem ersten Ausbildungsjahr**
+
+[Freigaben und Eingabefehler](docs/lernweg.md) mit Startordner, Beispiel und Fehlerhilfe.
+Weiterlesen – [Testumgebung und beide Ausgabeformen](./specs/005-reference-agentic-workspace/quickstart.md).
+
 ## Zweck und Status / Purpose and status
 
 Agent Operations Cockpit (AOC) ist ein öffentliches C#/.NET-Level-2-Projekt zur
@@ -97,6 +106,8 @@ predecessors, current evidence and a separate request. Eligible identifies
 the selected candidate.*
 
 ### RAW-01 lokal ausprobieren / Try RAW-01 locally
+
+[Eine leere Testanfrage prüfen](docs/lernweg.md) · [Check an empty sample request](docs/lernweg.en.md)
 
 Verwende den [RAW-01-Quickstart](specs/005-reference-agentic-workspace/quickstart.md)
 für .NET 11, den lokalen Build und die beiden Ausgabeformen. Gib nur eine
