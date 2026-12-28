@@ -15,6 +15,7 @@
 
 # --- Pflichtdateien: Dokumentation / Required: Documentation ---
 !README.md
+!/README.en.md
 !STATS.md
 !constitution.md
 !Lastenheft*.md
