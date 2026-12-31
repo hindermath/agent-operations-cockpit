@@ -180,25 +180,25 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 465005 lines |
+| Textbasis / Text base | 465037 lines |
 | Textdateien / Text files | 2806 |
 | Beobachtbarer Zeitraum / Observable period | 2026-01-04..2026-12-31 |
 | Aktivtage / Active days | 40 |
-| Relevante Commits / Relevant commits | 234 |
-| Zeilen je Aktivtag / Lines per active day | 11625.1 |
+| Relevante Commits / Relevant commits | 235 |
+| Zeilen je Aktivtag / Lines per active day | 11625.9 |
 | Peak-Tag im Fenster / Peak day in window | 2026-07-31 / 132656 |
 | Peak-Woche im Fenster / Peak week in window | 2026-07-26 / 135472 |
 | Laengste Serie / Longest streak | 4 days |
 | Speedup vs. 80 lines/day | 145.3x |
 | Speedup vs. 125 lines/day | 93.0x |
-| Methodik / Methodology | v2; source `b12d9d6cd33b` |
+| Methodik / Methodology | v2; source `05039e05485e` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   2.7% | 12598
 Tests                           [##..................]  12.0% | 55585
-Dokumentation / Documentation   [##########..........]  48.6% | 225898
+Dokumentation / Documentation   [##########..........]  48.6% | 225930
 Skripte / Scripts               [###.................]  12.7% | 59066
 Konfiguration / Configuration   [#####...............]  23.2% | 107757
 Daten und Medien / Data and media [....................]   0.0% | 0
@@ -322,7 +322,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..20000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 125
-Visible repository [############........] 11625.1
+Visible repository [############........] 11625.9
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -348,6 +348,6 @@ DE: Das Fenster beginnt am 2026-01-04 und endet am 2026-12-31. Es enthaelt 40 ak
 | 2026-09 | 145652 |
 | 2026-10 | 7659 |
 | 2026-11 | 90973 |
-| 2026-12 | 37288 |
+| 2026-12 | 37362 |
 
 <!-- project-statistics-v2:end -->
