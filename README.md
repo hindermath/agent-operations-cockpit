@@ -210,13 +210,13 @@ rules explain accessible intake diagrams and evidence-based feature reports.
 ## Statistik-Preset / Statistics preset
 
 Reproduzierbare Projekttransparenz: [Statistik-Kontext und Bedienung](docs/project-statistics/README.md).
-Das 15er-Profil enthält Statistik v0.1.5 und Constitution Governance v0.1.5. Die bisherigen 13 Presets
+Das 15er-Profil enthält Statistik v0.1.8 und Constitution Governance v0.2.2. Die bisherigen 13 Presets
 und die [kanonische Profil-2-Statistik](docs/project-statistics.md) bleiben erhalten.
 [Rollout-Nachweis](docs/maintenance/project-statistics-rollout-v010.md).
 Installation startet keinen Produktlauf und erteilt keine Freigabe.
 
 Reproducible project transparency: use the linked context and operating guide.
-The fifteen-preset profile includes statistics v0.1.5 and Constitution Governance v0.1.5. It preserves the previous presets
+The fifteen-preset profile includes statistics v0.1.8 and Constitution Governance v0.2.2. It preserves the previous presets
 and legacy statistics. Installation does not authorize product execution or acceptance.
 
 <!-- fleet-standard-2026-12 -->
